@@ -88,7 +88,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .scroll{overflow:auto}
 /* lebih sempit dari ini tabel digeser ke samping, bukan dipadatkan */
 table{width:100%;min-width:880px;border-collapse:collapse}
-th{position:sticky;top:0;background:var(--card);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);text-align:left;padding:12px 10px;white-space:nowrap}
+th{position:sticky;top:0;background:var(--card);font-size:var(--role-label);font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;padding:12px 10px;white-space:nowrap}
 td{padding:12px 10px;border-top:1px solid var(--line);vertical-align:middle;font-size:14px}
 td small{display:block;color:var(--muted);font-size:12px}
 .num{text-align:right}
@@ -102,7 +102,7 @@ td small{display:block;color:var(--muted);font-size:12px}
 .drawer-head h2{font-size:32px}
 .drawer-head p{margin:0 0 8px;color:var(--muted)}
 .xbtn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--edge);border-radius:var(--r-md);color:var(--tx);text-decoration:none;font-size:18px;background:var(--card)}
-.label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:18px 0 8px}
+.label{font-size:var(--role-label);font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 8px}
 .box{background:var(--soft);border-radius:var(--r-md);padding:2px 14px}
 .box .r{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
 .box .r:last-child{border-bottom:0}

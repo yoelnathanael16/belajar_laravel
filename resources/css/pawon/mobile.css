@@ -23,17 +23,16 @@
 
   /* umum */
   .wrap{padding:var(--s-5) var(--gutter)}
-  :root{--section:56px}
-  h2{font-size:var(--t-2xl)}
+  :root{--section:56px;--role-h1:2.25rem;--role-h2:1.75rem}
   input,select,textarea{font-size:16px}
 
   /* Beranda */
   /* hero tetap memenuhi layar pertama di atas tab bar; foto digeser supaya joglo tetap di tengah */
-  .hero{min-height:calc(100svh - var(--nav-h) - var(--tab-h))}
+  .hero,.home .hero{min-height:calc(100svh - var(--tab-h))}
   .hero>img{object-position:50% 40%}
   .hero-text{padding:var(--s-7) var(--gutter) var(--s-6)}
   .hero h1{font-size:2.625rem}
-  .hero p{font-size:var(--t-base);margin-bottom:var(--s-5)}
+  .hero p{margin-bottom:var(--s-5)}
   .hero .acts{display:grid;gap:var(--s-2)}
   .hero .btn{width:100%}
   .about{gap:var(--s-5)}
@@ -44,6 +43,7 @@
   .big{font-size:3rem}
   .bookband{gap:var(--s-5);padding:var(--section) var(--gutter)}
   .bookband .btn{width:100%}
+  .collage img:last-child{margin-top:var(--s-6)}
 
   /* kartu menu: 2 kolom */
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3)}
@@ -88,17 +88,15 @@
   /* masuk, kontak, profil */
   .authpage main{padding:var(--s-4) var(--gutter) var(--s-7)}
   .authbox{padding:var(--s-6) var(--s-5)}
-  .authbox h1{font-size:var(--t-2xl)}
   .contact{gap:var(--s-6);padding-top:0}
-  .contact h1{font-size:var(--t-2xl)}
   .infos{grid-template-columns:1fr}
   .prof{gap:var(--s-4);padding-top:0}
   .ord .btn{width:100%;justify-content:center}
   .tabs button{flex:1;justify-content:center}
 
   /* footer */
-  .foot{padding:var(--s-7) var(--gutter) var(--s-6);gap:var(--s-6)}
-  .foot h2{font-size:2.5rem;max-width:none}
+  .foot{grid-template-columns:1fr;padding:var(--s-7) var(--gutter) var(--s-6);gap:var(--s-5)}
+  .foot h2{max-width:none}
   .foot ul a{padding:var(--s-1) 0}
 
   /* chatbot jadi bottom sheet */

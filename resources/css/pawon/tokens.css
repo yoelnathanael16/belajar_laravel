@@ -45,13 +45,30 @@
     --t-4xl:clamp(2.4375rem,4vw,3.0625rem);   /* 39 -> 49 */
     --t-display:clamp(2.75rem,5.4vw,4.75rem); /* 44 -> 76 */
 
-    /* Peran huruf: halaman memakai nama peran ini, bukan ukuran langsung */
-    --role-display:clamp(3rem,5.6vw,5.25rem);   /* judul hero */
-    --role-h2:clamp(2rem,3.2vw,2.75rem);         /* judul bagian */
-    --role-h3:1.375rem;                          /* judul kartu */
-    --role-lead:clamp(1.375rem,2.1vw,1.75rem);   /* paragraf pengantar berhuruf serif */
-    --role-body:1.0625rem;                       /* teks biasa: 17px */
-    --role-meta:.875rem;                         /* keterangan kecil */
+    /*
+     * Peran huruf: halaman memakai nama peran ini, bukan ukuran langsung.
+     * Aturan pakai:
+     *  - serif (DM Serif Display) hanya untuk judul dan angka besar, sans (DM Sans) untuk semua teks lain
+     *  - satu h1 per halaman: --role-h1 di kanvas terbuka, --role-h2 bila judul berada di dalam kartu
+     *  - huruf besar kecil (--role-label) hanya untuk label pendek, selalu jarak huruf .08em
+     *  - paragraf dibatasi sekitar 65 karakter per baris supaya enak dibaca
+     */
+    --role-display:clamp(3rem,5.6vw,5.25rem);    /* 48 -> 84  judul hero */
+    --role-h1:clamp(2.375rem,3.6vw,3.25rem);      /* 38 -> 52  judul halaman */
+    --role-h2:clamp(1.875rem,2.8vw,2.5rem);       /* 30 -> 40  judul bagian dan judul di dalam kartu */
+    --role-h3:1.375rem;                           /* 22        judul kartu dan item */
+    --role-lead:clamp(1.375rem,2.1vw,1.75rem);    /* 22 -> 28  paragraf pengantar berhuruf serif (Tentang Kami) */
+    --role-intro:clamp(1.0625rem,1.3vw,1.1875rem);/* 17 -> 19  paragraf pembuka di bawah judul */
+    --role-body:1.0625rem;                        /* 17        teks biasa */
+    --role-meta:.875rem;                          /* 14        keterangan, harga satuan, tautan kecil */
+    --role-label:.8125rem;                        /* 13        label huruf besar */
+
+    /* Jarak baris: makin besar hurufnya makin rapat */
+    --lh-tight:1.08;   /* judul besar */
+    --lh-head:1.2;     /* judul kartu */
+    --lh-body:1.65;    /* paragraf */
+    --lh-meta:1.5;     /* teks kecil */
+    --measure:65ch;
 
     /* Sudut: tiga saja */
     --r-sm:8px; --r-md:16px; --r-lg:24px; --r-pill:999px;

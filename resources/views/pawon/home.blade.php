@@ -3,6 +3,7 @@
 @section('title', 'Beranda')
 @section('page', 'index.html')
 @section('script', 'home')
+@section('body_class', 'home')
 
 @section('content')
     {{-- hero memenuhi layar pertama: foto joglo sebagai latar, teks di kiri bawah --}}
@@ -40,7 +41,8 @@
             <h2>Menu Favorit</h2>
             <a class="ulink" href="{{ route('menu') }}">Lihat semua menu</a>
         </div>
-        <div class="grid" id="favGrid"></div>
+        {{-- 4 favorit: selalu 4 kolom (2 di layar kecil) supaya tidak ada kartu yang tersisa sendiri --}}
+        <div class="grid four" id="favGrid"></div>
         <div class="sh spaced">
             <h2>Menu Baru</h2>
         </div>
@@ -53,6 +55,10 @@
             <p>Pesan tempat hanya dalam hitungan detik. Setelah itu, tinggal datang, duduk, dan nikmati.</p>
             <a class="btn btn-lg" href="{{ route('booking') }}">Booking Meja</a>
         </div>
-        <img src="{{ Vite::asset('resources/images/pawon/gallery.jpg') }}" alt="Taman dan gazebo" loading="lazy">
+        {{-- kolase foto seperti di desain Figma; tambah foto di sini bila sudah ada --}}
+        <div class="collage">
+            <img src="{{ Vite::asset('resources/images/pawon/gallery.jpg') }}" alt="Taman dan gazebo" loading="lazy">
+            <img src="{{ Vite::asset('resources/images/pawon/hero.jpg') }}" alt="Bagian depan Pawon Ratu Roso" loading="lazy">
+        </div>
     </section>
 @endsection
