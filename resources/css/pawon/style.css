@@ -463,6 +463,18 @@ label input,label textarea,label select{margin-top:var(--s-2);font-weight:400}
 .foot li svg{width:28px;height:28px;flex:none;color:var(--on-wood-muted)}
 .foot li svg path[fill="#c9a77d"]{fill:var(--wood-deep)}
 
+/* footer ringkas: satu baris di dasar halaman Booking, Masuk, Daftar, Profil.
+   Isinya di tengah supaya tidak tertutup tombol chat di pojok kanan bawah. */
+.foot-slim{
+    display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--s-2) var(--s-6);
+    padding:var(--s-5) max(var(--gutter),calc((100% - var(--content)) / 2));
+    border-top:1px solid var(--line);color:var(--muted);font-size:var(--role-meta)
+}
+.foot-slim small{font-size:inherit}
+.foot-slim nav{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5)}
+.foot-slim a{color:var(--muted);text-underline-offset:4px}
+.foot-slim a:hover{color:var(--clay-deep)}
+
 /* ---------- Masuk / Daftar ---------- */
 .authpage main{display:grid;justify-items:center;align-items:start;padding:var(--s-8) var(--gutter) var(--section)}
 .authbox{background:var(--paper);border-radius:var(--r-lg);padding:var(--s-7) var(--s-6);width:min(100%,520px);box-shadow:var(--sh-2)}

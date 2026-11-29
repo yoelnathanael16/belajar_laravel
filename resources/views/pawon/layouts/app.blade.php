@@ -32,9 +32,11 @@
         <main>
             @yield('content')
         </main>
-        {{-- di desain Figma footer hanya ada di Beranda --}}
-        @if (request()->routeIs('home'))
+        {{-- footer lengkap di halaman konten; halaman yang fokus pada satu tugas (booking, akun) memakai footer ringkas --}}
+        @if (request()->routeIs('home', 'about', 'menu', 'contact', 'terms'))
             @include('pawon.partials.footer')
+        @else
+            @include('pawon.partials.footer-slim')
         @endif
         @isset($menu)
             <script type="application/json" id="pawon-menu">@json($menu, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE)</script>
