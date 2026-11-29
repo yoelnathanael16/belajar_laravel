@@ -28,16 +28,16 @@ function draw(){
  if(S.step===4)pane.innerHTML=`<h2>Konfirmasi dan kirim ke admin</h2><p class="small">Periksa kembali data Anda, lalu kirim ke WhatsApp admin untuk diproses</p><div class="sumt"><div><span>Jenis Acara</span><b>${S.ev}</b></div><div><span>Jumlah Tamu</span><b>${S.g}</b></div><div><span>Tanggal</span><b>${fd(S.date)}</b></div><div><span>Jam</span><b>${S.time}</b></div><div><span>Menu</span><b>${items().map(x=>`${P.esc(x.m.name)} x${x.q}`).join('<br>')}</b></div><div><span>Total</span><b>${P.fmt(total())}</b></div><div class="dp"><span>DP ${DP}% (transfer setelah diterima admin)</span><b>${P.fmt(dp(total()))}</b></div><div><span>Sisa, dibayar di hari acara</span><b>${P.fmt(total()-dp(total()))}</b></div></div><section class="terms"><h3>Syarat &amp; Ketentuan</h3>${terms}<label class="agree"><input type="checkbox" id="agree"${S.agree?' checked':''}> Saya sudah membaca dan setuju dengan Syarat &amp; Ketentuan, termasuk DP yang tidak bisa dikembalikan.</label></section><p class="small">Admin akan membalas lewat WhatsApp untuk mengonfirmasi atau menolak pesanan meja Anda.</p>`;
  /* layar sukses: kode pesanan, langkah berikutnya (termasuk DP), lalu tombol */
  document.getElementById('wiz').classList.toggle('is-done',S.done);
- if(S.done)pane.innerHTML=`<div class="done">
-  <span class="done-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+ if(S.done)pane.innerHTML=`<div class="sent">
+  <span class="sent-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
   <h2>Pesanan terkirim</h2>
-  <p class="done-code">Kode pesanan <b>${S.code}</b></p>
-  <ol class="done-steps">
+  <p class="sent-code">Kode pesanan <b>${S.code}</b></p>
+  <ol class="sent-steps">
    <li>Kirim pesan booking ke admin lewat WhatsApp. Jika WhatsApp belum terbuka, tekan tombol di bawah.</li>
    <li>Admin mengecek ketersediaan meja lalu membalas lewat WhatsApp.</li>
    <li>Setelah diterima, transfer DP <b>${P.fmt(S.dp)}</b>. Status pesanan bisa dilihat di Profil.</li>
   </ol>
-  <div class="done-acts"><a class="btn wa btn-lg" href="${S.wa}" target="_blank" rel="noopener">Kirim ke WhatsApp Admin</a><a class="btn ghost" href="${P.url('profil.html')}">Lihat Pesanan Saya</a></div>
+  <div class="sent-acts"><a class="btn wa btn-lg" href="${S.wa}" target="_blank" rel="noopener">Kirim ke WhatsApp Admin</a><a class="btn ghost" href="${P.url('profil.html')}">Lihat Pesanan Saya</a></div>
   <a class="ulink" href="${P.url('index.html')}">Kembali ke Beranda</a>
  </div>`;
 }

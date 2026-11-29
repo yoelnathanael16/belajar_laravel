@@ -412,6 +412,11 @@ input,select,textarea{
     transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)
 }
 textarea{min-height:110px;resize:vertical}
+/* panah dropdown sendiri: panah bawaan menempel di tepi kanan, tidak sejajar dengan ikon kalender di input tanggal */
+select{
+    appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:44px;
+    background:var(--well) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a2e1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px 18px
+}
 ::placeholder{color:var(--muted);opacity:1}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--clay);box-shadow:0 0 0 3px rgb(140 90 43 / .18)}
 label{display:block;font-weight:600;font-size:var(--t-sm);margin-top:var(--s-4)}
@@ -578,15 +583,16 @@ label input,label textarea,label select{margin-top:var(--s-2);font-weight:400}
 
 /* layar "Pesanan terkirim": terpusat, satu kolom sempit, bar bawah wizard disembunyikan */
 .wiz.is-done .wizbar{display:none}
-.done{max-width:520px;margin:0 auto;padding:var(--s-4) 0 var(--s-2);display:grid;justify-items:center;text-align:center}
-.done-ic{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--leaf);color:#fff;margin-bottom:var(--s-4);box-shadow:0 0 0 8px var(--leaf-soft)}
-.done-ic svg{width:30px;height:30px}
-.done h2{margin-bottom:var(--s-2)}
-.done-code{color:var(--muted);margin-bottom:var(--s-5)}
-.done-code b{color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.done-steps{width:100%;margin:0 0 var(--s-6);padding:var(--s-4) var(--s-5) var(--s-4) calc(var(--s-5) + 1.25em);background:var(--well);border-radius:var(--r-md);text-align:left;font-size:var(--role-meta);line-height:var(--lh-meta);display:grid;gap:var(--s-2)}
-.done-steps li::marker{color:var(--clay);font-weight:600}
-.done-acts{width:100%;display:grid;gap:var(--s-3);margin-bottom:var(--s-5)}
+/* nama class .sent, bukan .done: .done sudah dipakai langkah stepper yang selesai */
+.sent{max-width:520px;margin:0 auto;padding:var(--s-4) 0 var(--s-2);display:grid;justify-items:center;text-align:center}
+.sent-ic{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--leaf);color:#fff;margin-bottom:var(--s-4);box-shadow:0 0 0 8px var(--leaf-soft)}
+.sent-ic svg{width:30px;height:30px}
+.sent h2{margin-bottom:var(--s-2)}
+.sent-code{color:var(--muted);margin-bottom:var(--s-5)}
+.sent-code b{color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.sent-steps{width:100%;margin:0 0 var(--s-6);padding:var(--s-4) var(--s-5) var(--s-4) calc(var(--s-5) + 1.25em);background:var(--well);border-radius:var(--r-md);text-align:left;font-size:var(--role-meta);line-height:var(--lh-meta);display:grid;gap:var(--s-2)}
+.sent-steps li::marker{color:var(--clay);font-weight:600}
+.sent-acts{width:100%;display:grid;gap:var(--s-3);margin-bottom:var(--s-5)}
 
 .sumt{background:var(--well);border-radius:var(--r-md);padding:var(--s-2) var(--s-5);margin-top:var(--s-5)}
 .sumt div{display:flex;justify-content:space-between;gap:var(--s-4);padding:var(--s-3) 0;border-bottom:1px solid var(--line)}
