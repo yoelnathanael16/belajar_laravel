@@ -105,8 +105,8 @@
                     <div class="r"><span>{{ $item->menu->nama_menu }} x{{ $item->qty }}</span><span>@rupiah($item->subtotal)</span></div>
                 @endforeach
                 <div class="r total"><span>Total</span><span>@rupiah($dipilih->total_harga)</span></div>
-                <div class="r"><span>DP {{ \App\Models\Booking::DP_PERSEN }}% (ditransfer setelah diterima)</span><span>@rupiah($dipilih->dp)</span></div>
-                <div class="r"><span>Sisa dibayar di hari acara</span><span>@rupiah($dipilih->total_harga - $dipilih->dp)</span></div>
+                <div class="r"><span>Pembayaran awal: {{ \App\Models\Booking::PEMBAYARAN[$dipilih->pembayaran] }}{{ $dipilih->pembayaran === 'dp' ? ' (minimal)' : '' }}</span><span>@rupiah($dipilih->bayar_awal)</span></div>
+                <div class="r"><span>Sisa dibayar di hari acara</span><span>@rupiah($dipilih->sisa_bayar)</span></div>
             </div>
             <p class="note">
                 @if ($dipilih->ketentuan_disetujui_at)

@@ -32,30 +32,42 @@ class BookingTest extends TestCase
                 ['id' => 'nasi-putih', 'qty' => 40],
                 ['id' => 'garang-asem', 'qty' => 10],
             ],
+            'pembayaran' => 'dp',
             'setuju' => true,
         ], $override);
     }
 
-    public function test_booking_requires_terms_agreement_and_returns_dp(): void
+    public function test_booking_requires_terms_agreement_and_payment_choice(): void
     {
         $user = User::factory()->create();
 
-        $this->actingAs($user)->postJson('/booking', $this->payload(['setuju' => false]))
-            ->assertUnprocessable()->assertJsonValidationErrors('setuju');
+        $this->actingAs($user)->postJson('/booking', $this->payload(['setuju' => false, 'pembayaran' => 'cicil']))
+            ->assertUnprocessable()->assertJsonValidationErrors(['setuju', 'pembayaran']);
         $this->assertSame(0, $user->bookings()->count());
 
+        // total 40 nasi + 10 garang asem > Rp200.000: DP = Rp200.000
         $response = $this->actingAs($user)->postJson('/booking', $this->payload())->assertCreated();
         $booking = $user->bookings()->sole();
-
         $this->assertNotNull($booking->ketentuan_disetujui_at);
-        // DP 50%, dibulatkan ke atas ke ribuan
-        $this->assertSame((int) (ceil($booking->total_harga / 2 / 1000) * 1000), $response->json('dp'));
+        $this->assertSame(['dp', Booking::DP_MINIMAL], [$response->json('pembayaran'), $response->json('bayar')]);
+
+        // lunas: seluruh total ditransfer, tidak ada sisa
+        $response = $this->actingAs($user)->postJson('/booking', $this->payload(['pembayaran' => 'lunas']))->assertCreated();
+        $this->assertSame($response->json('total'), $response->json('bayar'));
     }
 
-    public function test_dp_rounds_up_to_thousands(): void
+    public function test_small_total_is_always_paid_in_full(): void
     {
-        $this->assertSame(6000, (new Booking(['total_harga' => 11500]))->dp);
-        $this->assertSame(0, (new Booking(['total_harga' => 0]))->dp);
+        $user = User::factory()->create();
+
+        // 1 porsi nasi putih jauh di bawah DP minimal: dicatat lunas walau browser memilih DP
+        $response = $this->actingAs($user)->postJson('/booking', $this->payload([
+            'items' => [['id' => 'nasi-putih', 'qty' => 1]],
+        ]))->assertCreated();
+
+        $this->assertSame('lunas', $response->json('pembayaran'));
+        $this->assertSame($response->json('total'), $response->json('bayar'));
+        $this->assertSame(0, $user->bookings()->sole()->sisa_bayar);
     }
 
     public function test_guest_cannot_book(): void
@@ -81,7 +93,7 @@ class BookingTest extends TestCase
         $booking = $user->bookings()->with('items')->sole();
         $expected = 40 * $nasi->harga + 10 * $garang->harga;
 
-        $response->assertExactJson(['kode' => $booking->kode, 'total' => $expected, 'dp' => $booking->dp]);
+        $response->assertExactJson(['kode' => $booking->kode, 'total' => $expected, 'pembayaran' => 'dp', 'bayar' => $booking->bayar_awal]);
         $this->assertSame($expected, $booking->total_harga);
         $this->assertSame('menunggu', $booking->status);
         $this->assertSame([$nasi->harga, $garang->harga], $booking->items->pluck('harga_satuan')->all());

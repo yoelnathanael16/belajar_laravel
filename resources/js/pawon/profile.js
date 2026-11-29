@@ -15,7 +15,7 @@ function show(){const L=os.filter(o=>tab==='p'?proc(o):!proc(o));
   <header><span class="oic" aria-hidden="true">${IC[o.ev]||IC.makanan}</span><div><h3>${esc(o.ev)}</h3><span class="small">Kode Pesanan: <span class="nowrap">${o.code}</span></span></div><span class="badge">${esc(o.status)}</span></header>
   <div class="meta"><span>Tanggal <b>${dt(o.date)}</b></span><span>Jam <b>${o.time}</b></span><span>Tamu <b>${esc(o.g)}</b></span></div>
   ${o.reason?`<p class="reason">Alasan penolakan: ${esc(o.reason)}</p>`:''}
-  <details><summary class="small">Lihat detail menu (${porsi(o)} porsi)</summary>${o.items.map(i=>`<div>${esc(i.n)} x${i.q}</div>`).join('')}<b>Total ${P.fmt(o.total)}</b><div class="small">Uang muka (DP): ${P.fmt(o.dp)}</div></details>
+  <details><summary class="small">Lihat detail menu (${porsi(o)} porsi)</summary>${o.items.map(i=>`<div>${esc(i.n)} x${i.q}</div>`).join('')}<b>Total ${P.fmt(o.total)}</b><div class="small">Pembayaran awal (${o.pay}): ${P.fmt(o.bayar)}</div></details>
   ${o.review?`<button type="button" class="btn ghost" data-review="${o.id}">${o.items.some(i=>i.r)?'Ubah Ulasan':'Beri Ulasan'}</button>`:''}
   <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${P.WA}?text=${encodeURIComponent('Halo admin, saya ingin menanyakan pesanan '+o.code)}">Hubungi Admin via WhatsApp</a></article>`).join('')||`<p class="small">Belum ada pesanan di sini. <a href="${P.url('booking.html')}">Buat booking baru</a>.</p>`}
 /* form ulasan: bintang 1-5 + komentar untuk tiap menu di pesanan yang sudah selesai */

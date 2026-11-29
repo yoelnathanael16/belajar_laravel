@@ -70,7 +70,9 @@ class PageController extends Controller
                     'c' => $ulasan[$i->menu_id]->komentar ?? '',
                 ])->all(),
                 'total' => $b->total_harga,
-                'dp' => $b->dp,
+                // pembayaran awal: label (DP/Lunas) dan nominal yang ditransfer setelah booking diterima
+                'pay' => Booking::PEMBAYARAN[$b->pembayaran],
+                'bayar' => $b->bayar_awal,
                 // Acara selesai: pelanggan boleh memberi ulasan untuk menu di pesanan ini
                 'review' => $b->status === 'selesai' ? route('reviews.store', $b) : null,
                 'status' => $b->statusLabel(),

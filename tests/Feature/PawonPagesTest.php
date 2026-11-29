@@ -53,8 +53,8 @@ class PawonPagesTest extends TestCase
     public function test_terms_page_and_booking_gate_show_dp_rules(): void
     {
         $this->get('/syarat-ketentuan')->assertOk()
-            ->assertSee('Uang muka (DP) 50%')
-            ->assertSee('DP tidak bisa dikembalikan')
+            ->assertSee('DP minimal Rp200.000 atau langsung lunas')
+            ->assertSee('Pembayaran tidak bisa dikembalikan')
             ->assertSee('H-3');
 
         $this->get('/booking')->assertSee(route('terms'), false);

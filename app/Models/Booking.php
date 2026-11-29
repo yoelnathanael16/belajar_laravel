@@ -20,8 +20,10 @@ class Booking extends Model
     // Jam buka 08.00 - 17.00, kedatangan terakhir 16.00
     public const JAM = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00'];
 
-    // Uang muka: persen dari total, dibayar lewat transfer setelah admin menerima booking
-    public const DP_PERSEN = 50;
+    // Pembayaran awal setelah admin menerima booking: DP minimal Rp200.000, atau langsung lunas
+    public const DP_MINIMAL = 200_000;
+
+    public const PEMBAYARAN = ['dp' => 'DP', 'lunas' => 'Lunas'];
 
     // Batas pindah tanggal: paling lambat sekian hari sebelum acara (lihat Syarat & Ketentuan)
     public const BATAS_GANTI_TANGGAL_HARI = 3;
@@ -44,6 +46,7 @@ class Booking extends Model
         'status',
         'alasan_penolakan',
         'ketentuan_disetujui_at',
+        'pembayaran',
     ];
 
     protected function casts(): array
@@ -55,10 +58,21 @@ class Booking extends Model
         ];
     }
 
-    /** Uang muka yang harus ditransfer, dibulatkan ke atas ke ribuan rupiah. */
-    protected function dp(): Attribute
+    /**
+     * Pembayaran awal yang harus ditransfer: lunas = total, DP = Rp200.000 (pemesan boleh transfer lebih).
+     * Total di bawah DP minimal selalu dibayar lunas.
+     */
+    protected function bayarAwal(): Attribute
     {
-        return Attribute::get(fn () => (int) (ceil($this->total_harga * self::DP_PERSEN / 100 / 1000) * 1000));
+        return Attribute::get(fn () => $this->pembayaran === 'lunas'
+            ? $this->total_harga
+            : min(self::DP_MINIMAL, $this->total_harga));
+    }
+
+    /** Sisa yang dilunasi di hari acara. */
+    protected function sisaBayar(): Attribute
+    {
+        return Attribute::get(fn () => $this->total_harga - $this->bayar_awal);
     }
 
     /** Kode pesanan untuk pelanggan dan admin, mis. PRS-0014. */

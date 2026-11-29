@@ -5,15 +5,23 @@ if(!document.getElementById('wiz'))return;
 const EV=['Ulang Tahun','Acara Kantor / Organisasi','Reuni / Kumpul Keluarga','Lainnya'].map(e=>[P.ICON[e],e]);
 const G=['35-50 orang','50-70 orang','70-100 orang','Lebih dari 100 orang'];
 const ST=['Acara','Jumlah Tamu','Waktu','Menu','Konfirmasi'];
-const S={step:0,ev:'',g:'',date:'',time:'',cat:'',qty:{},agree:false,done:false};
-/* DP sama dengan Booking::dp di server: persen dari total, dibulatkan ke atas ke ribuan */
-const DP=+document.getElementById('wiz').dataset.dp,dp=t=>Math.ceil(t*DP/100/1000)*1000;
+const S={step:0,ev:'',g:'',date:'',time:'',cat:'',qty:{},pay:'dp',agree:false,done:false};
+/* pembayaran awal sama dengan Booking::bayar_awal di server: lunas = total, DP = minimal Rp200.000;
+   total yang tidak lebih dari DP minimal selalu lunas */
+const DPMIN=+document.getElementById('wiz').dataset.dpMin;
+const payOf=t=>t<=DPMIN?'lunas':S.pay,bayar=t=>payOf(t)==='lunas'?t:DPMIN;
 const terms=document.getElementById('ketentuan').innerHTML;
 const pane=document.getElementById('pane'),next=document.getElementById('next'),back=document.getElementById('back'),sum=document.getElementById('sum'),steps=document.getElementById('steps');
 const items=()=>Object.keys(S.qty).filter(i=>S.qty[i]>0).map(i=>({m:P.byId(i),q:S.qty[i]}));
 const total=()=>items().reduce((a,x)=>a+x.m.price*x.q,0);
 const today=new Date(),iso=d=>d.toISOString().slice(0,10),fd=s=>{const[y,m,d]=s.split('-');return`${d}-${m}-${y}`};
 const canNext=()=>[S.ev,S.g,S.date&&S.time,items().length,S.agree][S.step];
+/* pilihan pembayaran awal di langkah Konfirmasi: DP minimal atau lunas, lalu nominal yang ditransfer dan sisanya */
+const payBox=t=>{const b=bayar(t),opt=(v,title,note)=>`<label class="pay-opt"><input type="radio" name="pay" value="${v}"${S.pay===v?' checked':''}><span><b>${title}</b><small>${note}</small></span></label>`;
+ return`<fieldset class="pay"><legend>Pembayaran awal</legend>${t>DPMIN
+  ?`<div class="pay-opts">${opt('dp','Bayar DP',`Minimal ${P.fmt(DPMIN)}, sisanya dibayar di hari acara`)}${opt('lunas','Bayar lunas',`${P.fmt(t)} sekaligus, tidak ada sisa`)}</div>`
+  :`<p class="small">Total tidak lebih dari ${P.fmt(DPMIN)}, jadi dibayar lunas.</p>`}
+  <div class="sumt"><div class="dp"><span>Transfer setelah diterima admin</span><b>${payOf(t)==='dp'?'min. ':''}${P.fmt(b)}</b></div><div><span>Sisa, dibayar di hari acara</span><b>${P.fmt(t-b)}</b></div></div></fieldset>`};
 function draw(){
  steps.innerHTML=ST.map((s,i)=>`<li class="${i<S.step||S.done?'done':i===S.step?'on':''}"><b>${i<S.step||S.done?'\u2713':i+1}</b>${s}</li>`).join('');
  back.hidden=S.done;next.hidden=S.done;sum.textContent='';
@@ -25,7 +33,7 @@ function draw(){
  if(S.step===3){if(!S.cat)pane.innerHTML=`<h2>Pilih menu dan jumlahnya</h2><p class="small">Pilih kategori menu yang ingin Anda tambahkan</p><div class="cat2"><button class="opt" data-c="f"><span class="ic">${P.ICON.makanan}</span>Makanan<small>${P.menu.filter(m=>!m.drink).length} pilihan menu</small></button><button class="opt" data-c="d"><span class="ic">${P.ICON.minuman}</span>Minuman<small>${P.menu.filter(m=>m.drink).length} pilihan menu</small></button></div>`;
   else{const L=P.menu.filter(m=>(S.cat==='d')===m.drink);pane.innerHTML=`<h2>Pilih menu dan jumlahnya</h2><p class="small"><a href="#" id="bc">\u2190 Pilih kategori</a></p><div class="rows">${L.map(m=>`<div class="row"><div><b>${P.esc(m.name.replace('12k',''))}</b><small>${P.fmt(m.price)}/${m.unit}${m.weekend?' (Sabtu & Minggu)':''}</small></div><div class="qty"><button data-i="${m.id}" data-d="-1" aria-label="Kurangi ${P.esc(m.name)}">\u2212</button><span>${S.qty[m.id]||0}</span><button data-i="${m.id}" data-d="1" aria-label="Tambah ${P.esc(m.name)}">+</button></div></div>`).join('')}</div>`}
   const n=items().reduce((a,x)=>a+x.q,0);sum.innerHTML=n?`<b>${n} porsi</b> dipilih \u00b7 Total <b>${P.fmt(total())}</b>`:'Belum ada menu dipilih'}
- if(S.step===4)pane.innerHTML=`<h2>Konfirmasi dan kirim ke admin</h2><p class="small">Periksa kembali data Anda, lalu kirim ke WhatsApp admin untuk diproses</p><div class="sumt"><div><span>Jenis Acara</span><b>${S.ev}</b></div><div><span>Jumlah Tamu</span><b>${S.g}</b></div><div><span>Tanggal</span><b>${fd(S.date)}</b></div><div><span>Jam</span><b>${S.time}</b></div><div><span>Menu</span><b>${items().map(x=>`${P.esc(x.m.name)} x${x.q}`).join('<br>')}</b></div><div><span>Total</span><b>${P.fmt(total())}</b></div><div class="dp"><span>DP ${DP}% (transfer setelah diterima admin)</span><b>${P.fmt(dp(total()))}</b></div><div><span>Sisa, dibayar di hari acara</span><b>${P.fmt(total()-dp(total()))}</b></div></div><section class="terms"><h3>Syarat &amp; Ketentuan</h3>${terms}<label class="agree"><input type="checkbox" id="agree"${S.agree?' checked':''}> Saya sudah membaca dan setuju dengan Syarat &amp; Ketentuan, termasuk DP yang tidak bisa dikembalikan.</label></section><p class="small">Admin akan membalas lewat WhatsApp untuk mengonfirmasi atau menolak pesanan meja Anda.</p>`;
+ if(S.step===4)pane.innerHTML=`<h2>Konfirmasi dan kirim ke admin</h2><p class="small">Periksa kembali data Anda, lalu kirim ke WhatsApp admin untuk diproses</p><div class="sumt"><div><span>Jenis Acara</span><b>${S.ev}</b></div><div><span>Jumlah Tamu</span><b>${S.g}</b></div><div><span>Tanggal</span><b>${fd(S.date)}</b></div><div><span>Jam</span><b>${S.time}</b></div><div><span>Menu</span><b>${items().map(x=>`${P.esc(x.m.name)} x${x.q}`).join('<br>')}</b></div><div><span>Total</span><b>${P.fmt(total())}</b></div></div>${payBox(total())}<section class="terms"><h3>Syarat &amp; Ketentuan</h3>${terms}<label class="agree"><input type="checkbox" id="agree"${S.agree?' checked':''}> Saya sudah membaca dan setuju dengan Syarat &amp; Ketentuan, termasuk pembayaran yang tidak bisa dikembalikan.</label></section><p class="small">Admin akan membalas lewat WhatsApp untuk mengonfirmasi atau menolak pesanan meja Anda.</p>`;
  /* layar sukses: kode pesanan, langkah berikutnya (termasuk DP), lalu tombol */
  document.getElementById('wiz').classList.toggle('is-done',S.done);
  if(S.done)pane.innerHTML=`<div class="sent">
@@ -35,7 +43,7 @@ function draw(){
   <ol class="sent-steps">
    <li>Kirim pesan booking ke admin lewat WhatsApp. Jika WhatsApp belum terbuka, tekan tombol di bawah.</li>
    <li>Admin mengecek ketersediaan meja lalu membalas lewat WhatsApp.</li>
-   <li>Setelah diterima, transfer DP <b>${P.fmt(S.dp)}</b>. Status pesanan bisa dilihat di Profil.</li>
+   <li>Setelah diterima, transfer ${S.paid.pembayaran==='lunas'?'pelunasan':'DP minimal'} <b>${P.fmt(S.paid.bayar)}</b>. Status pesanan bisa dilihat di Profil.</li>
   </ol>
   <div class="sent-acts"><a class="btn wa btn-lg" href="${S.wa}" target="_blank" rel="noopener">Kirim ke WhatsApp Admin</a><a class="btn ghost" href="${P.url('profil.html')}">Lihat Pesanan Saya</a></div>
   <a class="ulink" href="${P.url('index.html')}">Kembali ke Beranda</a>
@@ -47,7 +55,7 @@ pane.onclick=e=>{const t=e.target.closest('button,a');if(!t)return;
  else if(t.dataset.c){S.cat=t.dataset.c}
  else if(t.dataset.i){const i=t.dataset.i;S.qty[i]=Math.max(0,(S.qty[i]||0)+ +t.dataset.d)}
  else return;draw()};
-pane.onchange=e=>{if(e.target.id==='d')S.date=e.target.value;if(e.target.id==='t')S.time=e.target.value;if(e.target.id==='agree')S.agree=e.target.checked;next.disabled=!canNext()};
+pane.onchange=e=>{if(e.target.id==='d')S.date=e.target.value;if(e.target.id==='t')S.time=e.target.value;if(e.target.id==='agree')S.agree=e.target.checked;if(e.target.name==='pay'){S.pay=e.target.value;const y=scrollY;draw();scrollTo(0,y);return}next.disabled=!canNext()};
 back.onclick=()=>{if(S.step===3&&S.cat){S.cat='';return draw()}S.step--;draw()};
 next.onclick=async()=>{
  if(S.step<4){S.step++;if(S.step===3)S.cat='';return draw()}
@@ -56,13 +64,13 @@ next.onclick=async()=>{
  next.disabled=true;sum.textContent='Mengirim pesanan...';
  try{
   const r=await fetch(P.url('booking.html'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').content},
-   body:JSON.stringify({jenis_acara:S.ev,jumlah_tamu:S.g,tanggal:S.date,jam:S.time.slice(0,5).replace('.',':'),items:items().map(x=>({id:x.m.id,qty:x.q})),setuju:S.agree})});
+   body:JSON.stringify({jenis_acara:S.ev,jumlah_tamu:S.g,tanggal:S.date,jam:S.time.slice(0,5).replace('.',':'),items:items().map(x=>({id:x.m.id,qty:x.q})),pembayaran:payOf(total()),setuju:S.agree})});
   const d=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(d.message||'Pesanan gagal dikirim. Coba lagi.');
   /* kode dan total dari server, bukan hitungan browser */
   const lines=items().map(x=>`- ${x.m.name} x${x.q}`).join('\n');
-  const msg=`Halo admin Pawon Ratu Roso, saya ${u.name} ingin booking.\nKode: ${d.kode}\nAcara: ${S.ev}\nTamu: ${S.g}\nTanggal: ${fd(S.date)}\nJam: ${S.time}\nMenu:\n${lines}\nTotal: ${P.fmt(d.total)}\nDP ${DP}%: ${P.fmt(d.dp)}\nSaya sudah setuju dengan Syarat & Ketentuan booking.`;
-  S.wa=`https://wa.me/${P.WA}?text=${encodeURIComponent(msg)}`;S.code=d.kode;S.dp=d.dp;S.done=true;draw();
+  const msg=`Halo admin Pawon Ratu Roso, saya ${u.name} ingin booking.\nKode: ${d.kode}\nAcara: ${S.ev}\nTamu: ${S.g}\nTanggal: ${fd(S.date)}\nJam: ${S.time}\nMenu:\n${lines}\nTotal: ${P.fmt(d.total)}\nPembayaran: ${d.pembayaran==='lunas'?'Lunas':'DP'} ${P.fmt(d.bayar)}\nSaya sudah setuju dengan Syarat & Ketentuan booking.`;
+  S.wa=`https://wa.me/${P.WA}?text=${encodeURIComponent(msg)}`;S.code=d.kode;S.paid=d;S.done=true;draw();
   if(w){w.opener=null;w.location.href=S.wa}
  }catch(e){if(w)w.close();next.disabled=false;sum.textContent=e.message}
 };

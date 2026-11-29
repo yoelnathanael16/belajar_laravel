@@ -398,6 +398,17 @@ em{font-style:italic}
 .agree{display:flex;gap:var(--s-3);align-items:flex-start;margin-top:var(--s-5);padding-top:var(--s-4);border-top:1px solid var(--line);font-size:var(--t-base);font-weight:600;cursor:pointer}
 .agree input{width:22px;height:22px;min-height:0;margin:1px 0 0;flex:none;accent-color:var(--clay)}
 .sumt .dp b{color:var(--clay-deep)}
+/* pilihan pembayaran awal: dua kartu radio (DP / lunas), lalu nominal transfer dan sisanya */
+.pay{border:0;padding:0;margin:var(--s-5) 0 0}
+.pay legend{padding:0;margin-bottom:var(--s-3);font:400 var(--role-h3)/var(--lh-head) var(--font-head)}
+.pay-opts{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)}
+.pay-opt{display:flex;gap:var(--s-3);align-items:flex-start;margin:0;padding:var(--s-4);border:2px solid var(--line);border-radius:var(--r-md);background:var(--paper);font-weight:400;cursor:pointer;transition:border-color var(--dur) var(--ease),background-color var(--dur) var(--ease)}
+.pay-opt:hover{border-color:rgb(140 90 43 / .45)}
+.pay-opt:has(input:checked){border-color:var(--clay);background:#fff}
+.pay-opt input{width:20px;height:20px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--clay)}
+.pay-opt b{display:block;font-weight:600;font-size:var(--t-md)}
+.pay-opt small{display:block;color:var(--muted);font-size:var(--role-meta);line-height:var(--lh-meta)}
+.pay .sumt{margin-top:var(--s-3)}
 
 /* ---------- form ---------- */
 input,select,textarea{

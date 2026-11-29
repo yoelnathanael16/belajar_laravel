@@ -25,9 +25,12 @@ class BookingController extends Controller
             'items' => ['required', 'array', 'min:1'],
             'items.*.id' => ['required', 'string', 'distinct', Rule::exists('menus', 'slug')->where('tersedia', true)],
             'items.*.qty' => ['required', 'integer', 'min:1', 'max:500'],
-            // Pemesan wajib menyetujui Syarat & Ketentuan (DP tidak bisa dikembalikan, dll.)
+            // DP minimal Rp200.000 atau langsung lunas
+            'pembayaran' => ['required', Rule::in(array_keys(Booking::PEMBAYARAN))],
+            // Pemesan wajib menyetujui Syarat & Ketentuan (pembayaran tidak bisa dikembalikan, dll.)
             'setuju' => ['accepted'],
         ], [
+            'pembayaran.*' => 'Pilih pembayaran: DP atau lunas.',
             'setuju.accepted' => 'Centang persetujuan Syarat & Ketentuan sebelum mengirim booking.',
             'tanggal.after_or_equal' => 'Tanggal booking tidak boleh sebelum hari ini.',
             'items.required' => 'Pilih minimal satu menu.',
@@ -44,13 +47,18 @@ class BookingController extends Controller
         ], $data['items']);
 
         // Satu transaksi: booking tidak pernah tersimpan tanpa itemnya
-        $booking = DB::transaction(function () use ($request, $data, $items) {
+        $total = array_sum(array_column($items, 'subtotal'));
+        // Total tidak lebih dari DP minimal: tidak ada yang tersisa untuk dicicil, jadi dicatat lunas
+        $pembayaran = $total <= Booking::DP_MINIMAL ? 'lunas' : $data['pembayaran'];
+
+        $booking = DB::transaction(function () use ($request, $data, $items, $total, $pembayaran) {
             $booking = $request->user()->bookings()->create([
                 'jenis_acara' => $data['jenis_acara'],
                 'jumlah_tamu' => $data['jumlah_tamu'],
                 'tanggal' => $data['tanggal'],
                 'jam' => $data['jam'],
-                'total_harga' => array_sum(array_column($items, 'subtotal')),
+                'total_harga' => $total,
+                'pembayaran' => $pembayaran,
                 'ketentuan_disetujui_at' => now(),
             ]);
             $booking->items()->createMany($items);
@@ -58,6 +66,11 @@ class BookingController extends Controller
             return $booking;
         });
 
-        return response()->json(['kode' => $booking->kode, 'total' => $booking->total_harga, 'dp' => $booking->dp], 201);
+        return response()->json([
+            'kode' => $booking->kode,
+            'total' => $booking->total_harga,
+            'pembayaran' => $booking->pembayaran,
+            'bayar' => $booking->bayar_awal,
+        ], 201);
     }
 }

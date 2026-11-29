@@ -19,8 +19,8 @@
             </div>
         @else
             <h1 class="sr-only">Booking Meja</h1>
-            {{-- data-dp: persen uang muka, dipakai booking.js untuk menampilkan DP sebelum dikirim --}}
-            <div id="wiz" class="wiz card" data-dp="{{ \App\Models\Booking::DP_PERSEN }}">
+            {{-- data-dp-min: DP minimal, dipakai booking.js untuk menampilkan pilihan DP/lunas sebelum dikirim --}}
+            <div id="wiz" class="wiz card" data-dp-min="{{ \App\Models\Booking::DP_MINIMAL }}">
                 <template id="ketentuan">@include('pawon.partials.ketentuan')</template>
                 <ol class="steps" id="steps"></ol>
                 <div id="pane"></div>
