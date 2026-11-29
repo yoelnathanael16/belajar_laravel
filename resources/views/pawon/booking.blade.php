@@ -8,7 +8,9 @@
     <section class="wrap">
         @guest
             <div class="gate card">
-                <div class="lock" aria-hidden="true">🔒</div>
+                <div class="lock" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg>
+                </div>
                 <h2>Akun Diperlukan Untuk Booking</h2>
                 <p>Daftar hanya butuh waktu singkat, dan Anda bisa langsung memesan meja setelahnya.</p>
                 <a class="btn" href="{{ route('register') }}">Daftar Sekarang</a>

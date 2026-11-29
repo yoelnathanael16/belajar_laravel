@@ -1,0 +1,71 @@
+/*
+ * Token desain Pawon Ratu Roso: satu sumber untuk warna, jarak, huruf, sudut, bayangan, dan gerak.
+ * Dipakai halaman pelanggan (style.css) dan panel admin (admin.css). Ubah di sini, jangan di tiap komponen.
+ */
+:root{
+    /* Permukaan: tiga tingkat supaya halaman punya lapisan, bukan satu warna rata */
+    --cream:#f1e8d6;        /* latar halaman */
+    --paper:#fbf6ec;        /* kartu yang bisa diklik dan form */
+    --well:#ece0c8;         /* sumur: isian, ringkasan, baris di dalam kartu */
+    --wood:#54341e;         /* navbar, pita gelap */
+    --wood-deep:#3d2414;    /* footer: lebih gelap supaya terpisah dari pita */
+
+    /* Tinta dan aksen */
+    --ink:#4a2e1a;          /* teks utama */
+    --muted:#735e4b;        /* teks kedua dan placeholder: 4.6:1 di atas krem */
+    --clay:#8c5a2b;         /* aksi utama */
+    --clay-deep:#74471f;    /* hover aksi utama */
+    --leaf:#4f6b33;         /* hijau daun pisang: harga, favorit, langkah selesai */
+    --leaf-soft:#e2ead3;
+    --line:#dccbab;         /* garis pemisah tipis */
+    --on-wood:#f3e8d4;      /* teks di atas cokelat tua */
+    --on-wood-muted:#d2b48c;
+    --wa:#0f7a40;           /* hijau WhatsApp yang lolos kontras dengan teks putih (5.3:1) */
+    --wa-deep:#0c6634;
+    --danger:#a3221a;
+    --danger-soft:#f6dcd8;
+
+    /* Jarak: kelipatan 4/8 */
+    --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:72px; --s-9:112px;
+    --section:clamp(56px,7vw,112px);   /* jarak vertikal antarbagian halaman */
+    --gutter:clamp(20px,4.5vw,64px);   /* jarak kiri-kanan halaman */
+    --content:1240px;                   /* lebar isi maksimum */
+
+    /* Huruf: skala 1.25, ditambah dua ukuran tampilan yang responsif */
+    --font-body:"DM Sans",system-ui,sans-serif;
+    --font-head:"DM Serif Display",Georgia,serif;
+    --t-xs:.8125rem;   /* 13 */
+    --t-sm:.875rem;    /* 14 */
+    --t-base:1rem;     /* 16 */
+    --t-md:1.125rem;   /* 18 */
+    --t-lg:1.25rem;    /* 20 */
+    --t-xl:1.5625rem;  /* 25 */
+    --t-2xl:1.9375rem; /* 31 */
+    --t-3xl:2.4375rem; /* 39 */
+    --t-4xl:clamp(2.4375rem,4vw,3.0625rem);   /* 39 -> 49 */
+    --t-display:clamp(2.75rem,5.4vw,4.75rem); /* 44 -> 76 */
+
+    /* Peran huruf: halaman memakai nama peran ini, bukan ukuran langsung */
+    --role-display:clamp(3rem,5.6vw,5.25rem);   /* judul hero */
+    --role-h2:clamp(2rem,3.2vw,2.75rem);         /* judul bagian */
+    --role-h3:1.375rem;                          /* judul kartu */
+    --role-lead:clamp(1.375rem,2.1vw,1.75rem);   /* paragraf pengantar berhuruf serif */
+    --role-body:1.0625rem;                       /* teks biasa: 17px */
+    --role-meta:.875rem;                         /* keterangan kecil */
+
+    /* Sudut: tiga saja */
+    --r-sm:8px; --r-md:16px; --r-lg:24px; --r-pill:999px;
+
+    /* Bayangan hangat dua lapis: offset kecil + blur lebar */
+    --sh-1:0 1px 2px rgb(74 46 26 / .08),0 6px 16px rgb(74 46 26 / .08);
+    --sh-2:0 2px 4px rgb(74 46 26 / .08),0 18px 40px rgb(74 46 26 / .16);
+
+    /* Gerak */
+    --ease:cubic-bezier(.16,1,.3,1);
+    --dur:200ms;
+
+    /* Motif kawung (irisan buah aren, motif batik Jawa) untuk pembatas bagian */
+    /* versi pucat untuk latar placeholder foto */
+    --kawung-soft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23d9c6a3' stroke-width='1.1'%3E%3Cellipse cx='16' cy='8.5' rx='3.6' ry='6.5'/%3E%3Cellipse cx='16' cy='23.5' rx='3.6' ry='6.5'/%3E%3Cellipse cx='8.5' cy='16' rx='6.5' ry='3.6'/%3E%3Cellipse cx='23.5' cy='16' rx='6.5' ry='3.6'/%3E%3C/g%3E%3C/svg%3E");
+    --kawung:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%238c5a2b' stroke-width='1.3'%3E%3Cellipse cx='16' cy='8.5' rx='3.6' ry='6.5'/%3E%3Cellipse cx='16' cy='23.5' rx='3.6' ry='6.5'/%3E%3Cellipse cx='8.5' cy='16' rx='6.5' ry='3.6'/%3E%3Cellipse cx='23.5' cy='16' rx='6.5' ry='3.6'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='1.6' fill='%238c5a2b'/%3E%3C/svg%3E");
+}

@@ -41,8 +41,8 @@ function reply(raw){const t=norm(raw),out={text:'',items:[],links:[]};
  out.text='Maaf, saya belum paham. Saya bisa bantu rekomendasi menu (mis. "menu pedas", "minuman di bawah 15 ribu", "untuk ulang tahun"), cek ketersediaan & harga, jam buka, dan alamat.';return out}
 /* UI */
 const wrap=document.createElement('div');
-wrap.innerHTML=`<button class="fab" aria-label="Buka chat Tanya Pawon" aria-expanded="false">\ud83d\udcac</button>
-<section class="bot" role="dialog" aria-label="Tanya Pawon" hidden><header><h2>Tanya Pawon</h2><button aria-label="Tutup chat">\u2715</button></header><div class="msgs" aria-live="polite"></div>
+wrap.innerHTML=`<button class="fab" aria-label="Buka chat Tanya Pawon" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></button>
+<section class="bot" role="dialog" aria-label="Tanya Pawon" hidden><header><h2>Tanya Pawon</h2><button aria-label="Tutup chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div class="msgs" aria-live="polite"></div>
 <div class="chips"></div><form><input aria-label="Tulis pesan" placeholder="Tanya menu atau rekomendasi..." autocomplete="off"><button class="btn" type="submit">Kirim</button></form></section>`;
 document.body.append(...wrap.children);
 const fab=document.querySelector('.fab'),box=document.querySelector('.bot'),msgs=box.querySelector('.msgs'),chips=box.querySelector('.chips'),form=box.querySelector('form'),inp=form.querySelector('input');

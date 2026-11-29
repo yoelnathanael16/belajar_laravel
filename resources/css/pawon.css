@@ -1,3 +1,4 @@
 /* Entry CSS untuk halaman Pawon Ratu Roso (tanpa Bootstrap, agar reset Bootstrap tidak bentrok) */
+@import './pawon/tokens.css';
 @import './pawon/style.css';
 @import './pawon/mobile.css';

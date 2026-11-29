@@ -11,5 +11,7 @@ P.fav=data.favorites;
 P.fmt=fmt;
 P.byId=id=>P.menu.find(m=>m.id===id);
 /* nama & keterangan bisa diubah admin, jadi di-escape sebelum masuk HTML */
-P.card=m=>`<article class="item" id="m-${m.id}">${m.img?`<img src="${P.esc(P.img(m.img))}" alt="${P.esc(m.name)}" loading="lazy">`:`<div class="ph" aria-hidden="true">${m.drink?'\u2615':'\ud83c\udf5b'}</div>`}<h3>${P.esc(m.name)}</h3><p>${P.esc(m.desc)}</p><div class="pr">${m.cold?`${fmt(m.price)} / ${fmt(m.cold)}`:`${fmt(m.price)}/${m.unit}`}</div>${m.weekend?'<span class="tag">Sabtu & Minggu</span>':''}</article>`;
+/* menu tanpa foto memakai placeholder seukuran foto (4:3), jadi semua kartu sama tinggi */
+const PLATE='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="25" r="11"/><circle cx="24" cy="25" r="6.5"/><path d="M8 13v8a3 3 0 0 0 3 3v11M11 13v6M14 13v8a3 3 0 0 1-3 3M40 13c-2.5 2-3.5 5.5-3.5 9h3.5v13"/></svg>';
+P.card=m=>{const src=m.img?P.img(m.img):'';return`<article class="item" id="m-${m.id}">${src?`<img src="${P.esc(src)}" alt="${P.esc(m.name)}" loading="lazy">`:`<div class="ph" role="img" aria-label="Foto ${P.esc(m.name)} belum tersedia">${PLATE}</div>`}<div class="body"><h3>${P.esc(m.name)}</h3><p>${P.esc(m.desc)}</p>${m.weekend?'<span class="tag">Sabtu & Minggu</span>':''}<div class="pr">${m.cold?`${fmt(m.price)}<span> / dingin ${fmt(m.cold)}</span>`:`${fmt(m.price)}<span> / ${m.unit}</span>`}</div></div></article>`};
 })(window.Pawon);

@@ -7,7 +7,6 @@
 
 @section('content')
     <section class="authbox">
-        <p class="kick">Halaman daftar</p>
         <h1>Yuk, Gabung di Pawon Ratu Roso</h1>
         <p>Buat akun agar pesan meja jadi lebih mudah.</p>
         <form method="POST" action="{{ route('register') }}">

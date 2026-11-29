@@ -7,7 +7,6 @@
 
 @section('content')
     <section class="authbox">
-        <p class="kick">Halaman masuk</p>
         <h1>Selamat Datang Kembali</h1>
         <p>Senang bertemu Anda lagi. Masuk untuk melanjutkan.</p>
         <form method="POST" action="{{ route('login') }}">

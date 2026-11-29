@@ -5,43 +5,54 @@
 @section('script', 'home')
 
 @section('content')
+    {{-- hero memenuhi layar pertama: foto joglo sebagai latar, teks di kiri bawah --}}
     <section class="hero">
-        <div>
-            <h1>Dapur Jawa yang selalu menyambut Anda</h1>
+        <img src="{{ Vite::asset('resources/images/pawon/hero-joglo.jpg') }}" alt="Joglo Pawon Ratu Roso di antara pepohonan saat senja" fetchpriority="high">
+        <div class="hero-text">
+            <h1>Dapur Jawa yang selalu <em>menyambut</em> Anda</h1>
             <p>Masakan rumahan, sajian prasmanan dan suasana yang membuat Anda betah berlama-lama. Datang bersama keluarga dan rasakan suasana desa yang tenang.</p>
-            <a class="btn" href="{{ route('menu') }}">Lihat Menu</a>
-            <a class="btn ghost" href="{{ route('booking') }}">Booking Meja</a>
+            {{-- Booking adalah tujuan utama situs, jadi tombol utama; Lihat Menu tombol kedua --}}
+            <div class="acts">
+                <a class="btn btn-lg" href="{{ route('booking') }}">Booking Meja</a>
+                <a class="btn btn-lg ghost" href="{{ route('menu') }}">Lihat Menu</a>
+            </div>
         </div>
-        <img src="{{ Vite::asset('resources/images/pawon/hero.jpg') }}" alt="Bangunan joglo Pawon Ratu Roso">
     </section>
-    <section class="wrap">
-        <h2 class="c">Tentang Kami</h2>
+
+    <section class="band paper">
         <div class="about">
-            <div>
-                <img src="{{ Vite::asset('resources/images/pawon/about.jpg') }}" alt="Sajian prasmanan">
+            <div class="about-photo">
+                <img src="{{ Vite::asset('resources/images/pawon/about.jpg') }}" alt="Sajian prasmanan" loading="lazy">
+            </div>
+            <div class="about-text">
+                <h2>Tentang Kami</h2>
+                <p class="lead">Pawon berarti dapur dalam bahasa Jawa, dan di sinilah rasa Jawa yang hangat kami jaga. Pawon Ratu Roso menyajikan sayur, lauk, dan jajanan rumahan dengan bumbu yang mengingatkan Anda pada masakan nenek. Rasakan kenikmatan sederhana yang membuat rindu untuk kembali.</p>
                 <div class="stats">
                     <div><b>4.7</b>Penilaian Pelanggan</div>
                     <div><b>40+</b>Menu</div>
                 </div>
             </div>
-            <p class="lead">Pawon berarti dapur dalam bahasa Jawa, dan di sinilah rasa Jawa yang hangat kami jaga. Pawon Ratu Roso menyajikan sayur, lauk, dan jajanan rumahan dengan bumbu yang mengingatkan Anda pada masakan nenek. Rasakan kenikmatan sederhana yang membuat rindu untuk kembali.</p>
         </div>
     </section>
-    <section class="wrap wide">
-        <h2>Menu Favorit</h2>
-        <div class="grid" id="favGrid"></div>
-        <h2>Menu Baru</h2>
-        <div class="grid" id="newGrid"></div>
-        <p class="c">
+
+    <section class="wrap wide band">
+        <div class="sh">
+            <h2>Menu Favorit</h2>
             <a class="ulink" href="{{ route('menu') }}">Lihat semua menu</a>
-        </p>
+        </div>
+        <div class="grid" id="favGrid"></div>
+        <div class="sh spaced">
+            <h2>Menu Baru</h2>
+        </div>
+        <div class="grid" id="newGrid"></div>
     </section>
-    <section class="wrap bookband">
+
+    <section class="bookband">
         <div>
             <h2 class="big">Booking Meja Anda</h2>
             <p>Pesan tempat hanya dalam hitungan detik. Setelah itu, tinggal datang, duduk, dan nikmati.</p>
-            <a class="btn" href="{{ route('booking') }}">Booking Meja</a>
+            <a class="btn btn-lg" href="{{ route('booking') }}">Booking Meja</a>
         </div>
-        <img src="{{ Vite::asset('resources/images/pawon/gallery.jpg') }}" alt="Taman dan gazebo">
+        <img src="{{ Vite::asset('resources/images/pawon/gallery.jpg') }}" alt="Taman dan gazebo" loading="lazy">
     </section>
 @endsection
