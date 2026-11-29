@@ -15,11 +15,13 @@
                 <p>Daftar hanya butuh waktu singkat, dan Anda bisa langsung memesan meja setelahnya.</p>
                 <a class="btn" href="{{ route('register') }}">Daftar Sekarang</a>
                 <a class="btn ghost" href="{{ route('login') }}">Sudah punya akun? Masuk</a>
-                <a class="ulink" href="{{ route('home') }}">Kembali ke Beranda</a>
+                <a class="ulink" href="{{ route('terms') }}">Baca Syarat &amp; Ketentuan booking</a>
             </div>
         @else
             <h1 class="sr-only">Booking Meja</h1>
-            <div id="wiz" class="wiz card">
+            {{-- data-dp: persen uang muka, dipakai booking.js untuk menampilkan DP sebelum dikirim --}}
+            <div id="wiz" class="wiz card" data-dp="{{ \App\Models\Booking::DP_PERSEN }}">
+                <template id="ketentuan">@include('pawon.partials.ketentuan')</template>
                 <ol class="steps" id="steps"></ol>
                 <div id="pane"></div>
                 <div class="wizbar">

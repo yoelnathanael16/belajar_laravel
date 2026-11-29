@@ -43,18 +43,36 @@ class PageController extends Controller
         return view('pawon.contact');
     }
 
+    public function terms(): View
+    {
+        return view('pawon.terms');
+    }
+
     public function profile(Request $request): View
     {
         // Bentuk data sama dengan yang dibaca resources/js/pawon/profile.js
+        // Ulasan milik pelanggan ini per menu, untuk mengisi ulang form "Ubah Ulasan"
+        $ulasan = $request->user()->reviews()->get()->keyBy('menu_id');
+
         $orders = $request->user()->bookings()->with('items.menu')->latest('id')->get()
             ->map(fn (Booking $b) => [
+                'id' => $b->id,
                 'code' => $b->kode,
                 'ev' => $b->jenis_acara,
                 'g' => $b->jumlah_tamu,
                 'date' => $b->tanggal->toDateString(),
                 'time' => $b->jam_label . ' WIB',
-                'items' => $b->items->map(fn ($i) => ['n' => $i->menu->nama_menu, 'q' => $i->qty])->all(),
+                'items' => $b->items->map(fn ($i) => [
+                    'id' => $i->menu_id,
+                    'n' => $i->menu->nama_menu,
+                    'q' => $i->qty,
+                    'r' => $ulasan[$i->menu_id]->rating ?? 0,
+                    'c' => $ulasan[$i->menu_id]->komentar ?? '',
+                ])->all(),
                 'total' => $b->total_harga,
+                'dp' => $b->dp,
+                // Acara selesai: pelanggan boleh memberi ulasan untuk menu di pesanan ini
+                'review' => $b->status === 'selesai' ? route('reviews.store', $b) : null,
                 'status' => $b->statusLabel(),
                 // Tab "Sedang diproses": belum diputuskan atau sudah diterima tapi acaranya belum lewat
                 'open' => in_array($b->status, ['menunggu', 'dikonfirmasi'], true),

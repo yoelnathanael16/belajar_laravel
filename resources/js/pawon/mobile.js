@@ -21,7 +21,11 @@
   nav.setAttribute('aria-label', 'Navigasi utama');
   nav.innerHTML = tabs.map(function (t) {
     var on = page === t[0] || (t[0] === 'masuk.html' && page === 'daftar.html');
-    return '<a href="' + (P.url ? P.url(t[0]) : t[0]) + '"' + (on ? ' class="on" aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + ic[t[2]] + '</svg><span>' + t[1] + '</span></a>';
+    /* akun yang sudah masuk: huruf awal nama, sama dengan avatar di navbar dan halaman Profil */
+    var icon = t[0] === 'profil.html' && logged && logged.name
+      ? '<i class="tab-av" aria-hidden="true">' + P.esc(logged.name.charAt(0).toUpperCase()) + '</i>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true">' + ic[t[2]] + '</svg>';
+    return '<a href="' + (P.url ? P.url(t[0]) : t[0]) + '"' + (on ? ' class="on" aria-current="page"' : '') + '>' + icon + '<span>' + t[1] + '</span></a>';
   }).join('');
   document.body.appendChild(nav);
 
@@ -38,10 +42,51 @@
     bar.className = 'catbar';
     bar.setAttribute('role', 'group');
     bar.setAttribute('aria-label', 'Lompat ke kategori');
-    tools.appendChild(bar);
+    var wrap = document.createElement('div');
+    wrap.className = 'catwrap';
+    wrap.appendChild(bar);
+    /* pilihan Kartu/Daftar tetap di ujung kanan, chip di antara kotak cari dan pilihan tampilan */
+    tools.insertBefore(wrap, tools.querySelector('.viewtoggle'));
+    /* mouse di PC: klik-tahan lalu tarik untuk menggeser chip (sentuhan di HP sudah bisa digeser sendiri) */
+    var drag = null, moved = false;
+    bar.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, left: bar.scrollLeft, id: e.pointerId };
+      moved = false;
+    });
+    bar.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      /* baru dianggap menarik setelah bergeser 5px, supaya klik biasa pada chip tetap jalan */
+      if (!moved && Math.abs(dx) < 5) return;
+      if (!moved) { moved = true; bar.setPointerCapture(drag.id); bar.classList.add('dragging'); }
+      bar.scrollLeft = drag.left - dx;
+    });
+    var stop = function () { drag = null; bar.classList.remove('dragging'); };
+    bar.addEventListener('pointerup', stop);
+    bar.addEventListener('pointercancel', stop);
+    /* klik yang menutup gerakan tarik tidak dianggap memilih kategori */
+    bar.addEventListener('click', function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+    }, true);
+    /* bayangan pudar di tepi hanya muncul ke arah yang masih ada chip tersembunyi */
+    var edges = function () {
+      var max = bar.scrollWidth - bar.clientWidth;
+      wrap.classList.toggle('can-prev', bar.scrollLeft > 2);
+      wrap.classList.toggle('can-next', bar.scrollLeft < max - 2);
+    };
+    bar.addEventListener('scroll', edges, { passive: true });
+    addEventListener('resize', edges);
+    /* roda mouse (atas/bawah) menggeser chip ke samping; di ujung, halaman kembali di-scroll seperti biasa */
+    bar.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      var before = bar.scrollLeft;
+      bar.scrollLeft += e.deltaY;
+      if (bar.scrollLeft !== before) e.preventDefault();
+    }, { passive: false });
     var build = function () {
       var secs = root.querySelectorAll('.sec');
-      bar.hidden = !secs.length;
+      wrap.hidden = !secs.length;
       bar.innerHTML = '';
       secs.forEach(function (s) {
         var h = s.querySelector('h2'), b = document.createElement('button');
@@ -50,9 +95,11 @@
         b.onclick = function () {
           s.scrollIntoView({ behavior: 'smooth', block: 'start' });
           bar.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+          b.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
         };
         bar.appendChild(b);
       });
+      edges();
     };
     build();
     new MutationObserver(build).observe(root, { childList: true });

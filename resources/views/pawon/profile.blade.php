@@ -30,6 +30,12 @@
         <div class="card">
             <h1>Pesanan Saya</h1>
             <p class="small">Status pesanan diperbarui setelah admin memberi keputusan lewat WhatsApp</p>
+            @if (session('status'))
+                <p class="ok" role="status">{{ session('status') }}</p>
+            @endif
+            @if ($errors->any())
+                <p class="err" role="alert">{{ $errors->first() }}</p>
+            @endif
             <div class="tabs">
                 <button class="on" data-t="p">Sedang diproses <span class="n" id="n1">0</span></button>
                 <button data-t="h">Riwayat <span class="n" id="n2">0</span></button>

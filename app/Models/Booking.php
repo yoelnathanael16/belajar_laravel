@@ -20,6 +20,12 @@ class Booking extends Model
     // Jam buka 08.00 - 17.00, kedatangan terakhir 16.00
     public const JAM = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00'];
 
+    // Uang muka: persen dari total, dibayar lewat transfer setelah admin menerima booking
+    public const DP_PERSEN = 50;
+
+    // Batas pindah tanggal: paling lambat sekian hari sebelum acara (lihat Syarat & Ketentuan)
+    public const BATAS_GANTI_TANGGAL_HARI = 3;
+
     // Nilai di database -> teks yang tampil di desain
     public const STATUS_LABEL = [
         'menunggu' => 'Menunggu konfirmasi',
@@ -37,6 +43,7 @@ class Booking extends Model
         'total_harga',
         'status',
         'alasan_penolakan',
+        'ketentuan_disetujui_at',
     ];
 
     protected function casts(): array
@@ -44,7 +51,14 @@ class Booking extends Model
         return [
             'tanggal' => 'date',
             'total_harga' => 'integer',
+            'ketentuan_disetujui_at' => 'datetime',
         ];
+    }
+
+    /** Uang muka yang harus ditransfer, dibulatkan ke atas ke ribuan rupiah. */
+    protected function dp(): Attribute
+    {
+        return Attribute::get(fn () => (int) (ceil($this->total_harga * self::DP_PERSEN / 100 / 1000) * 1000));
     }
 
     /** Kode pesanan untuk pelanggan dan admin, mis. PRS-0014. */
@@ -72,5 +86,10 @@ class Booking extends Model
     public function items(): HasMany
     {
         return $this->hasMany(BookingItem::class);
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
     }
 }

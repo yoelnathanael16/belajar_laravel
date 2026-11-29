@@ -17,6 +17,8 @@ class Menu extends Model
         'slug',
         'nama_menu',
         'keterangan',
+        'deskripsi',
+        'bahan',
         'kategori',
         'subkategori',
         'harga',
@@ -25,6 +27,7 @@ class Menu extends Model
         'tags',
         'foto',
         'favorit',
+        'best_seller',
         'tersedia',
     ];
 
@@ -34,6 +37,7 @@ class Menu extends Model
             'harga' => 'integer',
             'harga_dingin' => 'integer',
             'favorit' => 'boolean',
+            'best_seller' => 'boolean',
             'tersedia' => 'boolean',
         ];
     }
@@ -74,5 +78,10 @@ class Menu extends Model
     public function bookingItems(): HasMany
     {
         return $this->hasMany(BookingItem::class);
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
     }
 }

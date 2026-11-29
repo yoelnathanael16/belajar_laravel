@@ -50,6 +50,16 @@ class PawonPagesTest extends TestCase
             ->assertSee(route($name), false);
     }
 
+    public function test_terms_page_and_booking_gate_show_dp_rules(): void
+    {
+        $this->get('/syarat-ketentuan')->assertOk()
+            ->assertSee('Uang muka (DP) 50%')
+            ->assertSee('DP tidak bisa dikembalikan')
+            ->assertSee('H-3');
+
+        $this->get('/booking')->assertSee(route('terms'), false);
+    }
+
     public function test_menu_data_is_embedded_for_menu_page(): void
     {
         $this->get('/menu')
@@ -63,7 +73,9 @@ class PawonPagesTest extends TestCase
         $json = json_decode(file_get_contents(resource_path('data/menu.json')), true);
         $catalog = app(MenuCatalog::class)->all();
 
-        $this->assertSame($json['items'], $catalog['items']);
+        // Katalog menambah kolom detail (about, bahan, best, rating, ...); kolom asal menu.json harus tetap sama
+        $asal = array_map(fn (array $item, array $j) => array_intersect_key($item, $j), $catalog['items'], $json['items']);
+        $this->assertSame($json['items'], $asal);
         $this->assertEqualsCanonicalizing($json['favorites'], $catalog['favorites']);
     }
 

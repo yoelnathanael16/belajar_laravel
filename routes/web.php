@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
 
 // Pawon Ratu Roso
@@ -14,9 +15,11 @@ Route::controller(PageController::class)->group(function () {
     // Tamu melihat ajakan daftar/masuk, pelanggan yang sudah masuk melihat form booking
     Route::get('/booking', 'booking')->name('booking');
     Route::get('/hubungi-kami', 'contact')->name('contact');
+    Route::get('/syarat-ketentuan', 'terms')->name('terms');
     Route::get('/profil', 'profile')->middleware('auth')->name('profile');
 });
 Route::post('/booking', [BookingController::class, 'store'])->middleware('auth')->name('booking.store');
+Route::post('/pesanan/{booking}/ulasan', [ReviewController::class, 'store'])->middleware('auth')->name('reviews.store');
 
 // Akun pelanggan
 Route::middleware('guest')->controller(AuthController::class)->group(function () {
@@ -36,6 +39,7 @@ Route::middleware(['auth', 'can:admin'])->prefix('admin')->name('admin.')->group
     Route::get('/menu', [Admin\MenuController::class, 'index'])->name('menus.index');
     Route::post('/menu', [Admin\MenuController::class, 'store'])->name('menus.store');
     Route::put('/menu', [Admin\MenuController::class, 'update'])->name('menus.update');
+    Route::put('/menu/{menu}/detail', [Admin\MenuController::class, 'detail'])->name('menus.detail');
 });
 
 // Halaman latihan Bootstrap yang lama (sebelumnya di '/')

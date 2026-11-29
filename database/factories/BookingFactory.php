@@ -44,6 +44,15 @@ class BookingFactory extends Factory
         return $this->state(fn () => ['status' => 'dikonfirmasi']);
     }
 
+    /** Acara yang sudah lewat dan selesai: pemesannya boleh memberi ulasan. */
+    public function selesai(): static
+    {
+        return $this->state(fn () => [
+            'status' => 'selesai',
+            'tanggal' => fake()->dateTimeBetween('-3 months', '-1 day')->format('Y-m-d'),
+        ]);
+    }
+
     public function ditolak(?string $alasan = null): static
     {
         return $this->state(fn () => [

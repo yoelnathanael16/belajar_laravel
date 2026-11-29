@@ -124,6 +124,7 @@ textarea.field{resize:vertical;min-height:70px}
 .thumb.empty{display:grid;place-items:center;background:var(--soft);color:var(--br)}
 .uplink{color:var(--gr);font-weight:700;text-decoration:underline;cursor:pointer;font-size:13px}
 .uplink input{display:none}
+.detail-btn{display:block;margin-top:2px;padding:0;border:0;background:none;font:inherit;font-size:13px}
 .cell{background:var(--field);border:1px solid var(--br);border-radius:6px;padding:5px 10px;font-weight:500;width:100%;min-width:150px}
 .cell.money{width:110px;min-width:0}
 .switch{appearance:none;width:46px;height:26px;border-radius:99px;background:#a8a29a;position:relative;cursor:pointer;margin:0;transition:background .15s}

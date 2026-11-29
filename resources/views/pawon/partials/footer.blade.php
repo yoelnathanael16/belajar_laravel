@@ -9,6 +9,7 @@
         <h3>Jam buka</h3>
         <p>Setiap hari<br><b>08.00 - 17.00 WIB</b></p>
         <a class="foot-link" href="{{ route('booking') }}">Booking meja</a>
+        <br><a class="foot-link" href="{{ route('terms') }}">Syarat &amp; ketentuan</a>
     </div>
     <div class="foot-col">
         <h3>Kontak</h3>

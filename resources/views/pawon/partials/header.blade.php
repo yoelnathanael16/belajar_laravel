@@ -11,7 +11,8 @@
         <a href="{{ route('contact') }}" @class(['on' => request()->routeIs('contact')])>Hubungi Kami</a>
         <span id="authSlot">
             @auth
-                <a href="{{ route('profile') }}" @class(['prof-l', 'on' => request()->routeIs('profile')])><i></i>Profil</a>
+                {{-- huruf awal nama akun, sama dengan avatar di halaman Profil --}}
+                <a href="{{ route('profile') }}" @class(['prof-l', 'on' => request()->routeIs('profile')])><i aria-hidden="true">{{ Str::upper(Str::substr(auth()->user()->nama, 0, 1)) }}</i><span>Profil</span></a>
             @elseif (request()->routeIs('login'))
                 <a class="on" href="{{ route('login') }}">Masuk</a>
             @else

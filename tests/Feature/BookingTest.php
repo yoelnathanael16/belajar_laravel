@@ -32,7 +32,30 @@ class BookingTest extends TestCase
                 ['id' => 'nasi-putih', 'qty' => 40],
                 ['id' => 'garang-asem', 'qty' => 10],
             ],
+            'setuju' => true,
         ], $override);
+    }
+
+    public function test_booking_requires_terms_agreement_and_returns_dp(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->postJson('/booking', $this->payload(['setuju' => false]))
+            ->assertUnprocessable()->assertJsonValidationErrors('setuju');
+        $this->assertSame(0, $user->bookings()->count());
+
+        $response = $this->actingAs($user)->postJson('/booking', $this->payload())->assertCreated();
+        $booking = $user->bookings()->sole();
+
+        $this->assertNotNull($booking->ketentuan_disetujui_at);
+        // DP 50%, dibulatkan ke atas ke ribuan
+        $this->assertSame((int) (ceil($booking->total_harga / 2 / 1000) * 1000), $response->json('dp'));
+    }
+
+    public function test_dp_rounds_up_to_thousands(): void
+    {
+        $this->assertSame(6000, (new Booking(['total_harga' => 11500]))->dp);
+        $this->assertSame(0, (new Booking(['total_harga' => 0]))->dp);
     }
 
     public function test_guest_cannot_book(): void
@@ -58,7 +81,7 @@ class BookingTest extends TestCase
         $booking = $user->bookings()->with('items')->sole();
         $expected = 40 * $nasi->harga + 10 * $garang->harga;
 
-        $response->assertExactJson(['kode' => $booking->kode, 'total' => $expected]);
+        $response->assertExactJson(['kode' => $booking->kode, 'total' => $expected, 'dp' => $booking->dp]);
         $this->assertSame($expected, $booking->total_harga);
         $this->assertSame('menunggu', $booking->status);
         $this->assertSame([$nasi->harga, $garang->harga], $booking->items->pluck('harga_satuan')->all());

@@ -9,6 +9,7 @@
         'masuk.html' => route('login'),
         'daftar.html' => route('register'),
         'profil.html' => route('profile'),
+        'syarat-ketentuan.html' => route('terms'),
     ];
 @endphp
 <!DOCTYPE html>

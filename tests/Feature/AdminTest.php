@@ -97,6 +97,28 @@ class AdminTest extends TestCase
         Storage::disk('public')->assertExists($nasi->fresh()->foto);
     }
 
+    public function test_admin_sets_best_seller_and_menu_detail(): void
+    {
+        $nasi = Menu::firstWhere('slug', 'nasi-putih');
+
+        $this->actingAs($this->admin)->put('/admin/menu', [
+            'menus' => [$nasi->id => ['harga' => $nasi->harga, 'keterangan' => $nasi->keterangan, 'tersedia' => '1', 'best_seller' => '1']],
+        ])->assertSessionHasNoErrors();
+
+        $this->actingAs($this->admin)->put("/admin/menu/{$nasi->id}/detail", [
+            'deskripsi' => 'Nasi pulen dari beras lokal.',
+            'bahan' => 'Beras, air',
+        ])->assertSessionHasNoErrors();
+
+        $item = collect(app(MenuCatalog::class)->all()['items'])->firstWhere('id', 'nasi-putih');
+        $this->assertTrue($item['best']);
+        $this->assertSame('Nasi pulen dari beras lokal.', $item['about']);
+        $this->assertSame(['Beras', 'air'], $item['bahan']);
+
+        // Pelanggan tidak boleh mengubah detail menu
+        $this->actingAs(User::factory()->create())->put("/admin/menu/{$nasi->id}/detail", ['bahan' => 'x'])->assertForbidden();
+    }
+
     public function test_add_menu_only_with_existing_category(): void
     {
         $this->actingAs($this->admin);

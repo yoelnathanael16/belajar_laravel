@@ -25,7 +25,10 @@ class BookingController extends Controller
             'items' => ['required', 'array', 'min:1'],
             'items.*.id' => ['required', 'string', 'distinct', Rule::exists('menus', 'slug')->where('tersedia', true)],
             'items.*.qty' => ['required', 'integer', 'min:1', 'max:500'],
+            // Pemesan wajib menyetujui Syarat & Ketentuan (DP tidak bisa dikembalikan, dll.)
+            'setuju' => ['accepted'],
         ], [
+            'setuju.accepted' => 'Centang persetujuan Syarat & Ketentuan sebelum mengirim booking.',
             'tanggal.after_or_equal' => 'Tanggal booking tidak boleh sebelum hari ini.',
             'items.required' => 'Pilih minimal satu menu.',
             'items.*.id.exists' => 'Ada menu yang sudah tidak tersedia. Muat ulang halaman lalu pilih lagi.',
@@ -48,12 +51,13 @@ class BookingController extends Controller
                 'tanggal' => $data['tanggal'],
                 'jam' => $data['jam'],
                 'total_harga' => array_sum(array_column($items, 'subtotal')),
+                'ketentuan_disetujui_at' => now(),
             ]);
             $booking->items()->createMany($items);
 
             return $booking;
         });
 
-        return response()->json(['kode' => $booking->kode, 'total' => $booking->total_harga], 201);
+        return response()->json(['kode' => $booking->kode, 'total' => $booking->total_harga, 'dp' => $booking->dp], 201);
     }
 }

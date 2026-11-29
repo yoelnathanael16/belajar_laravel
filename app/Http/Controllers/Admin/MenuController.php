@@ -42,6 +42,7 @@ class MenuController extends Controller
             'menus.*.harga' => ['required', 'integer', 'min:0', 'max:10000000'],
             'menus.*.keterangan' => ['nullable', 'string', 'max:255'],
             'menus.*.tersedia' => ['required', 'boolean'],
+            'menus.*.best_seller' => ['sometimes', 'boolean'],
             'foto' => ['array'],
             'foto.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ], self::MESSAGES);
@@ -59,11 +60,24 @@ class MenuController extends Controller
         return back()->with('status', 'Perubahan menu tersimpan.');
     }
 
+    /** Deskripsi dan bahan satu menu (dialog "Detail" di tabel Kelola Menu). */
+    public function detail(Request $request, Menu $menu): RedirectResponse
+    {
+        $menu->update($request->validate([
+            'deskripsi' => ['nullable', 'string', 'max:1000'],
+            'bahan' => ['nullable', 'string', 'max:500'],
+        ]));
+
+        return back()->with('status', "Detail {$menu->nama_menu} tersimpan.");
+    }
+
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
             'nama_menu' => ['required', 'string', 'max:100'],
             'keterangan' => ['nullable', 'string', 'max:255'],
+            'deskripsi' => ['nullable', 'string', 'max:1000'],
+            'bahan' => ['nullable', 'string', 'max:500'],
             'kategori' => ['required', Rule::in(array_keys(Menu::kategoriOptions()))],
             'harga' => ['required', 'integer', 'min:0', 'max:10000000'],
             'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
@@ -75,6 +89,8 @@ class MenuController extends Controller
             'slug' => $this->slugBaru($data['nama_menu']),
             'nama_menu' => $data['nama_menu'],
             'keterangan' => $data['keterangan'] ?? null,
+            'deskripsi' => $data['deskripsi'] ?? null,
+            'bahan' => $data['bahan'] ?? null,
             'kategori' => $kategori,
             'subkategori' => $subkategori,
             'harga' => $data['harga'],

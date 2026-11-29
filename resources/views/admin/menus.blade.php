@@ -23,7 +23,7 @@
         <div class="scroll">
             <table>
                 <thead>
-                    <tr><th>Foto</th><th>Nama Menu</th><th>Kategori</th><th>Keterangan</th><th>Harga (Rp)</th><th>Tersedia</th></tr>
+                    <tr><th>Foto</th><th>Nama Menu</th><th>Kategori</th><th>Keterangan</th><th>Harga (Rp)</th><th>Best Seller</th><th>Tersedia</th></tr>
                 </thead>
                 <tbody>
                     @foreach ($menus as $m)
@@ -43,7 +43,14 @@
                                     </label>
                                 </div>
                             </td>
-                            <td><b>{{ $m->nama_menu }}</b></td>
+                            <td>
+                                <b>{{ $m->nama_menu }}</b>
+                                {{-- deskripsi & bahan diubah lewat dialog terpisah supaya tabel tetap ringkas --}}
+                                <button class="uplink detail-btn" type="button" data-action="{{ route('admin.menus.detail', $m) }}"
+                                        data-nama="{{ $m->nama_menu }}" data-deskripsi="{{ $m->deskripsi }}" data-bahan="{{ $m->bahan }}">
+                                    {{ $m->deskripsi || $m->bahan ? 'Ubah detail' : 'Isi detail' }}
+                                </button>
+                            </td>
                             <td>{{ $m->kategori_label }}</td>
                             <td>
                                 <input class="cell" name="menus[{{ $m->id }}][keterangan]" value="{{ old("menus.{$m->id}.keterangan", $m->keterangan) }}" aria-label="Keterangan {{ $m->nama_menu }}">
@@ -51,6 +58,11 @@
                             <td>
                                 <input class="cell money" type="number" min="0" step="500" name="menus[{{ $m->id }}][harga]"
                                        value="{{ old("menus.{$m->id}.harga", $m->harga) }}" aria-label="Harga {{ $m->nama_menu }}">
+                            </td>
+                            <td>
+                                <input type="hidden" name="menus[{{ $m->id }}][best_seller]" value="0">
+                                <input class="switch" type="checkbox" role="switch" name="menus[{{ $m->id }}][best_seller]" value="1"
+                                       @checked(old("menus.{$m->id}.best_seller", $m->best_seller)) aria-label="{{ $m->nama_menu }} best seller">
                             </td>
                             <td>
                                 {{-- hidden 0 dikirim saat tombol tersedia dimatikan --}}
@@ -73,7 +85,9 @@
                 <button class="xbtn" type="button" onclick="this.closest('dialog').close()" aria-label="Tutup">✕</button>
             </div>
             <label>Nama menu <input class="field" name="nama_menu" value="{{ old('nama_menu') }}" required placeholder="Contoh: Sayur Lodeh"></label>
-            <label>Keterangan <input class="field" name="keterangan" value="{{ old('keterangan') }}" placeholder="Tulis keterangan"></label>
+            <label>Keterangan <input class="field" name="keterangan" value="{{ old('keterangan') }}" placeholder="Satu baris, tampil di kartu menu"></label>
+            <label>Deskripsi <textarea class="field" name="deskripsi" rows="2" placeholder="Cerita singkat menu, tampil di detail menu">{{ old('deskripsi') }}</textarea></label>
+            <label>Bahan &amp; bumbu <input class="field" name="bahan" value="{{ old('bahan') }}" placeholder="Pisahkan dengan koma, mis. Ayam, kunyit, serai"></label>
             <div class="row2">
                 <label>Kategori
                     <select class="field" name="kategori" required>
@@ -96,4 +110,31 @@
             </div>
         </form>
     </dialog>
+
+    {{-- satu dialog untuk semua menu; isinya diisi dari data-* tombol "Isi/Ubah detail" --}}
+    <dialog id="detail" aria-labelledby="judulDetail">
+        <form method="POST" action="">
+            @csrf @method('PUT')
+            <div class="head" style="align-items:center;margin-bottom:18px">
+                <h2 id="judulDetail">Detail menu</h2>
+                <button class="xbtn" type="button" onclick="this.closest('dialog').close()" aria-label="Tutup">✕</button>
+            </div>
+            <label>Deskripsi <textarea class="field" name="deskripsi" rows="3" maxlength="1000" placeholder="Cerita singkat menu, tampil di detail menu pelanggan"></textarea></label>
+            <label>Bahan &amp; bumbu <textarea class="field" name="bahan" rows="2" maxlength="500" placeholder="Pisahkan dengan koma, mis. Ayam, kunyit, serai"></textarea></label>
+            <div class="end">
+                <button class="btn ghost" type="button" onclick="this.closest('dialog').close()">Batal</button>
+                <button class="btn" type="submit">Simpan Detail</button>
+            </div>
+        </form>
+    </dialog>
+    <script>
+        document.querySelectorAll('.detail-btn').forEach(b => b.addEventListener('click', () => {
+            const d = document.getElementById('detail'), f = d.querySelector('form');
+            f.action = b.dataset.action;
+            d.querySelector('h2').textContent = 'Detail ' + b.dataset.nama;
+            f.deskripsi.value = b.dataset.deskripsi;
+            f.bahan.value = b.dataset.bahan;
+            d.showModal();
+        }));
+    </script>
 @endsection
