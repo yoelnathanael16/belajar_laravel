@@ -10,6 +10,10 @@ class MenuSeeder extends Seeder
 {
     /**
      * Isi tabel menus dari resources/data/menu.json (54 menu yang tampil di website).
+     *
+     * Aman dijalankan berulang: baris dicocokkan lewat slug, jadi menu yang sudah ada
+     * diperbarui (id tetap, booking_items dan ulasan tidak putus), bukan diduplikasi.
+     * Kolom tersedia tidak ditimpa, supaya menu yang dimatikan admin tetap mati.
      */
     public function run(): void
     {
@@ -19,8 +23,7 @@ class MenuSeeder extends Seeder
             // "Menu 12k|Nasi" -> kategori "Menu 12k", subkategori "Nasi"
             [$kategori, $subkategori] = array_pad(explode('|', $item['cat'], 2), 2, null);
 
-            Menu::create([
-                'slug' => $item['id'],
+            Menu::updateOrCreate(['slug' => $item['id']], [
                 'nama_menu' => $item['name'],
                 'keterangan' => $item['desc'] ?: null,
                 'kategori' => $kategori,
@@ -31,7 +34,6 @@ class MenuSeeder extends Seeder
                 'tags' => $item['tags'] ?: null,
                 'foto' => $item['img'] ?: null,
                 'favorit' => in_array($item['id'], $data['favorites'], true),
-                'tersedia' => true,
             ]);
         }
     }
