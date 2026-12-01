@@ -2,13 +2,14 @@
 
 namespace App\Support;
 
-use Illuminate\Support\Facades\File;
+use App\Models\Menu;
 
 /**
  * Sumber data menu Pawon Ratu Roso.
  *
- * Saat ini membaca resources/data/menu.json. Nanti bisa diganti ke tabel MySQL
- * cukup dengan mengubah isi all() agar mengembalikan struktur yang sama.
+ * Membaca tabel menus (diisi MenuSeeder dari resources/data/menu.json) dan
+ * mengembalikan struktur yang sama dengan menu.json, karena JS (menu-data.js)
+ * membaca bentuk ini apa adanya. Menu dengan tersedia = false tidak ditampilkan.
  */
 class MenuCatalog
 {
@@ -17,10 +18,26 @@ class MenuCatalog
      */
     public function all(): array
     {
-        return json_decode(
-            File::get(resource_path('data/menu.json')),
-            associative: true,
-            flags: JSON_THROW_ON_ERROR,
-        );
+        $menus = Menu::where('tersedia', true)->orderBy('menu_id')->get();
+
+        return [
+            'favorites' => $menus
+                ->whereNotNull('urutan_favorit')
+                ->sortBy('urutan_favorit')
+                ->pluck('slug')
+                ->values()
+                ->all(),
+            'items' => $menus->map(fn (Menu $m) => [
+                'id' => $m->slug,
+                'name' => $m->nama_menu,
+                'desc' => (string) $m->keterangan,
+                'price' => $m->harga,
+                'unit' => $m->satuan,
+                'cat' => $m->jenis ? "{$m->kategori}|{$m->jenis}" : $m->kategori,
+                'img' => (string) $m->foto,
+                'cold' => $m->harga_dingin ?? 0,
+                'tags' => (string) $m->tags,
+            ])->all(),
+        ];
     }
 }

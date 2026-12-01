@@ -10,12 +10,18 @@
         'daftar.html' => route('register'),
         'profil.html' => route('profile'),
     ];
+
+    // Pengguna yang sedang masuk, dibaca oleh Pawon.me() di app.js (null = tamu)
+    $pawonUser = auth()->user()
+        ? ['name' => auth()->user()->nama, 'email' => auth()->user()->email]
+        : null;
 @endphp
 <!DOCTYPE html>
 <html lang="id">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="csrf-token" content="{{ csrf_token() }}">
         <title>@yield('title') | Pawon Ratu Roso</title>
         <link rel="icon" href="{{ Vite::asset('resources/images/pawon/logo.png') }}">
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +29,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
         @vite(['resources/css/pawon.css', 'resources/js/pawon/pages/' . trim($__env->yieldContent('script')) . '.js'])
     </head>
-    <body class="@yield('body_class')" data-page="@yield('page')" data-routes="{{ json_encode($pawonRoutes) }}">
+    <body class="@yield('body_class')" data-page="@yield('page')" data-routes="{{ json_encode($pawonRoutes) }}" data-user="{{ json_encode($pawonUser) }}">
         @include('pawon.partials.header')
         <main>
             @yield('content')

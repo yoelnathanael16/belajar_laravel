@@ -11,7 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Pengguna yang sudah masuk dan membuka /masuk atau /daftar diarahkan ke profil.
+        $middleware->redirectUsersTo(fn () => route('profile'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

@@ -13,20 +13,27 @@ class Menu extends Model
     protected $primaryKey = 'menu_id';
 
     protected $fillable = [
+        'slug',
         'nama_menu',
         'keterangan',
+        'tags',
         'kategori',
         'jenis',
         'harga',
+        'satuan',
+        'harga_dingin',
         'foto',
         'tersedia',
+        'urutan_favorit',
     ];
 
     protected function casts(): array
     {
         return [
             'harga' => 'integer',
+            'harga_dingin' => 'integer',
             'tersedia' => 'boolean',
+            'urutan_favorit' => 'integer',
         ];
     }
 

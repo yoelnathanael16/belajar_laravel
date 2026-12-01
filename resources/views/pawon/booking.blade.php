@@ -13,7 +13,7 @@
             <a class="btn ghost" href="{{ route('login') }}">Sudah punya akun? Masuk</a>
             <a class="ulink" href="{{ route('home') }}">Kembali ke Beranda</a>
         </div>
-        <div id="wiz" class="wiz card" hidden>
+        <div id="wiz" class="wiz card" hidden data-store="{{ route('booking.store') }}">
             <ol class="steps" id="steps"></ol>
             <div id="pane"></div>
             <div class="wizbar">

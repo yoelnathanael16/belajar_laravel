@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Booking;
 use App\Support\MenuCatalog;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
 
 class PageController extends Controller
 {
@@ -46,8 +48,18 @@ class PageController extends Controller
         return view('pawon.register');
     }
 
-    public function profile(): View
+    public function profile(Request $request): View
     {
-        return view('pawon.profile', ['menu' => $this->catalog->all()]);
+        $orders = $request->user()->bookings()
+            ->with('items.menu')
+            ->latest('booking_id')
+            ->get()
+            ->map(fn (Booking $booking) => $booking->untukProfil())
+            ->all();
+
+        return view('pawon.profile', [
+            'menu' => $this->catalog->all(),
+            'orders' => $orders,
+        ]);
     }
 }

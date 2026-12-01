@@ -33,13 +33,27 @@ pane.onclick=e=>{const t=e.target.closest('button,a');if(!t)return;
  else return;draw()};
 pane.onchange=e=>{if(e.target.id==='d')S.date=e.target.value;if(e.target.id==='t')S.time=e.target.value;next.disabled=!canNext()};
 back.onclick=()=>{if(S.step===3&&S.cat){S.cat='';return draw()}S.step--;draw()};
-next.onclick=()=>{
+next.onclick=async()=>{
  if(S.step===3&&S.cat&&false)return;
  if(S.step<4){S.step++;if(S.step===3)S.cat='';return draw()}
- const os=P.orders(),code='PRS-'+String(os.length+14).padStart(4,'0');
- const lines=items().map(x=>`- ${x.m.name} x${x.q}`).join('\n');
- const msg=`Halo admin Pawon Ratu Roso, saya ${u.name} ingin booking.\nKode: ${code}\nAcara: ${S.ev}\nTamu: ${S.g}\nTanggal: ${fd(S.date)}\nJam: ${S.time}\nMenu:\n${lines}\nTotal: ${P.fmt(total())}`;
- os.push({code,email:u.email,name:u.name,ev:S.ev,g:S.g,date:S.date,time:S.time,items:items().map(x=>({n:x.m.name,q:x.q,p:x.m.price})),total:total(),status:'Menunggu konfirmasi',at:new Date().toISOString()});P.set('pawon_orders',os);
- S.wa=`https://wa.me/${P.WA}?text=${encodeURIComponent(msg)}`;S.code=code;S.done=true;draw();window.open(S.wa,'_blank','noopener');};
+ if(S.sending)return;
+ S.sending=true;next.disabled=true;next.textContent='Mengirim...';
+ /* buka tab WhatsApp sekarang (masih dalam klik pengguna) agar tidak diblokir popup blocker; diisi setelah server membalas */
+ const w=window.open('about:blank','_blank');
+ const fail=m=>{if(w)w.close();S.sending=false;draw();const e=document.createElement('span');e.className='err';e.textContent=m;sum.replaceChildren(e)};
+ let r,d={};
+ try{
+  r=await fetch(wiz.dataset.store,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').content},
+   body:JSON.stringify({jenis_acara:S.ev,tamu:S.g,tanggal:S.date,jam:S.time.slice(0,5).replace('.',':'),items:items().map(x=>({id:x.m.id,qty:x.q}))})});
+  d=await r.json().catch(()=>({}));
+ }catch(e){return fail('Tidak bisa terhubung ke server. Periksa koneksi lalu coba lagi.')}
+ if(r.status===401){if(w)w.close();location.href=P.url('masuk.html')+'?next='+encodeURIComponent(P.url('booking.html'));return}
+ if(r.status===419)return fail('Sesi sudah habis. Muat ulang halaman lalu kirim lagi.');
+ if(!r.ok)return fail(d.errors?Object.values(d.errors)[0][0]:(d.message||'Pesanan gagal dikirim. Coba lagi.'));
+ /* kode pesanan, harga, dan total diambil dari balasan server */
+ const lines=d.items.map(x=>`- ${x.name} x${x.qty}`).join('\n');
+ const msg=`Halo admin Pawon Ratu Roso, saya ${u.name} ingin booking.\nKode: ${d.kode}\nAcara: ${S.ev}\nTamu: ${S.g}\nTanggal: ${fd(S.date)}\nJam: ${S.time}\nMenu:\n${lines}\nTotal: ${P.fmt(d.total)}`;
+ S.wa=`https://wa.me/${P.WA}?text=${encodeURIComponent(msg)}`;S.code=d.kode;S.done=true;draw();
+ if(w){w.opener=null;w.location.href=S.wa}};
 draw();
 })(window.Pawon);
