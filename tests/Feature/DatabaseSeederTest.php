@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\Menu;
 use App\Models\Review;
 use App\Models\User;
+use Database\Seeders\MenuSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -25,6 +26,18 @@ class DatabaseSeederTest extends TestCase
 
         $nasi = Menu::where('slug', 'nasi-putih')->first();
         $this->assertSame(['Menu 12k', 'Nasi'], [$nasi?->kategori, $nasi?->subkategori]);
+    }
+
+    public function test_reseeding_keeps_uploaded_photos(): void
+    {
+        Menu::where('slug', 'nasi-pecel')->update(['foto' => 'menu/x.jpg']);
+        Menu::where('slug', 'pepes-tuna')->update(['foto' => 'lain.jpg']);
+
+        $this->seed(MenuSeeder::class);
+
+        // Foto unggahan (mengandung "/") tetap, foto bawaan kembali dari menu.json
+        $this->assertSame('menu/x.jpg', Menu::where('slug', 'nasi-pecel')->value('foto'));
+        $this->assertSame('pepes-tuna.jpg', Menu::where('slug', 'pepes-tuna')->value('foto'));
     }
 
     public function test_seeded_reviews_follow_the_review_rules(): void
