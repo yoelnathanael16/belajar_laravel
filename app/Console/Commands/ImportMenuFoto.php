@@ -123,19 +123,29 @@ class ImportMenuFoto extends Command
             return null;
         }
 
-        if (function_exists('exif_read_data')) {
-            $orientasi = @exif_read_data($path)['Orientation'] ?? 1;
-            $sudut = [3 => 180, 6 => -90, 8 => 90][$orientasi] ?? 0;
-            if ($sudut && ($putar = imagerotate($gambar, $sudut, 0))) {
-                $gambar = $putar;
-            }
-        }
-
+        // Perkecil dulu, baru putar, dan bebaskan gambar sebelumnya agar memori tetap kecil.
         $w = imagesx($gambar);
         $h = imagesy($gambar);
         if (max($w, $h) > self::SISI_MAKS) {
             $skala = self::SISI_MAKS / max($w, $h);
-            $gambar = imagescale($gambar, max(1, (int) round($w * $skala)), max(1, (int) round($h * $skala)));
+            $kecil = imagescale($gambar, max(1, (int) round($w * $skala)), max(1, (int) round($h * $skala)));
+            unset($gambar);
+            if (! $kecil) {
+                return null;
+            }
+            $gambar = $kecil;
+        }
+
+        if (function_exists('exif_read_data')) {
+            $orientasi = @exif_read_data($path)['Orientation'] ?? 1;
+            $sudut = [3 => 180, 6 => -90, 8 => 90][$orientasi] ?? 0;
+            if ($sudut) {
+                $putar = imagerotate($gambar, $sudut, 0);
+                if ($putar) {
+                    unset($gambar);
+                    $gambar = $putar;
+                }
+            }
         }
 
         ob_start();

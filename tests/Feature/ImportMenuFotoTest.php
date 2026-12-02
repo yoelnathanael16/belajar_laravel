@@ -97,4 +97,28 @@ class ImportMenuFotoTest extends TestCase
 
         $this->assertSame(0, Menu::where('foto', 'like', 'menu/%')->count());
     }
+
+    public function test_applies_exif_orientation_so_photo_is_upright(): void
+    {
+        // 200x100, sudut kiri-atas merah; Orientation=6 artinya putar 90 derajat searah jarum jam.
+        $im = imagecreatetruecolor(200, 100);
+        imagefilledrectangle($im, 0, 0, 199, 99, imagecolorallocate($im, 255, 255, 255));
+        imagefilledrectangle($im, 0, 0, 39, 39, imagecolorallocate($im, 255, 0, 0));
+        ob_start();
+        imagejpeg($im, null, 95);
+        $jpeg = ob_get_clean();
+        $tiff = "II*\x00\x08\x00\x00\x00"."\x01\x00"."\x12\x01\x03\x00\x01\x00\x00\x00\x06\x00\x00\x00"."\x00\x00\x00\x00";
+        $exif = "Exif\x00\x00".$tiff;
+        $app1 = "\xFF\xE1".pack('n', strlen($exif) + 2).$exif;
+        file_put_contents($this->folder.'/Weci.jpg', substr($jpeg, 0, 2).$app1.substr($jpeg, 2));
+
+        $this->artisan('menu:import-foto', ['folder' => $this->folder])->assertExitCode(0);
+
+        $hasil = imagecreatefromjpeg(Storage::disk('public')->path(Menu::where('slug', 'weci')->value('foto')));
+        $this->assertSame(100, imagesx($hasil));
+        $this->assertSame(200, imagesy($hasil));
+        $merah = fn (int $x, int $y) => (imagecolorat($hasil, $x, $y) >> 16 & 255) > 200 && (imagecolorat($hasil, $x, $y) >> 8 & 255) < 80;
+        $this->assertTrue($merah(90, 10), 'sudut merah harus di kanan-atas');
+        $this->assertFalse($merah(10, 10));
+    }
 }
