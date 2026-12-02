@@ -31,8 +31,8 @@ class AboutPageTest extends TestCase
         $this->get('/tentang-kami')->assertOk()
             ->assertSeeInOrder([
                 'Setiap rasa ada ceritanya',
-                number_format($angka['rating'], 1), "dari {$angka['ulasan']} ulasan",
-                (string) $angka['menu'], 'Menu rumahan', '35-100+', 'Tamu per acara',
+                '<b>'.number_format($angka['rating'], 1).'</b>dari '.$angka['ulasan'].' ulasan',
+                "<b>{$angka['menu']}</b>Menu rumahan", '35-100+', 'Tamu per acara',
                 'Ruang lapang untuk acara bersama',
                 'Area Makan Luas', 'Spot Foto Jendela Roso', 'Playground Anak',
                 'Parkir motor dan mobil yang luas', 'Buka setiap hari 08.00 - 17.00 WIB',
@@ -74,10 +74,14 @@ class AboutPageTest extends TestCase
         $angka = app(AboutStats::class)->angka();
 
         foreach (['/', '/tentang-kami'] as $url) {
-            $this->get($url)->assertOk()
-                ->assertSee("dari {$angka['ulasan']} ulasan")
-                ->assertSeeInOrder([(string) $angka['menu'], 'Menu rumahan'])
+            $respons = $this->get($url)->assertOk()
+                ->assertSee('<b>'.number_format($angka['rating'], 1).'</b>dari '.$angka['ulasan'].' ulasan', false)
+                ->assertSee("<b>{$angka['menu']}</b>Menu rumahan", false)
                 ->assertDontSee('40+');
+
+            if ($url === '/') {
+                $respons->assertDontSee('35-100+');
+            }
         }
     }
 }

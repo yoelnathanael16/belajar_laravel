@@ -275,7 +275,12 @@ em{font-style:italic}
 .testimonials h2{margin:0}
 .review-card{
     display:flex;flex-direction:column;margin:0;padding:var(--s-5);
-    background:var(--paper);border-radius:var(--r-md);box-shadow:var(--sh-1)
+    background:var(--paper);border-radius:var(--r-md);box-shadow:var(--sh-1);position:relative
+}
+.review-card::before{
+    /* tanda kutip dihias di kartu, di luar teks yang dipotong, supaya tidak ikut hilang */
+    content:"\201D";position:absolute;top:var(--s-3);right:var(--s-5);
+    font:400 3rem/1 var(--font-head);color:var(--clay);opacity:.35
 }
 .review-stars{color:var(--clay);letter-spacing:2px;margin-bottom:var(--s-3)}
 .review-card p{

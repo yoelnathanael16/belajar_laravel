@@ -32,10 +32,25 @@ class AboutStats
      */
     public function ulasanPilihan(int $limit = 3): array
     {
+        // Satu ulasan per pelanggan: hanya yang terbaru di antara ulasannya yang memenuhi syarat
         return Review::with(['user:id,nama', 'menu:id,nama_menu'])
             ->where('rating', '>=', 4)
             ->whereNotNull('komentar')
             ->where('komentar', '!=', '')
+            ->whereNotExists(function ($q) {
+                $q->from('reviews as lebih_baru')
+                    ->whereColumn('lebih_baru.user_id', 'reviews.user_id')
+                    ->where('lebih_baru.rating', '>=', 4)
+                    ->whereNotNull('lebih_baru.komentar')
+                    ->where('lebih_baru.komentar', '!=', '')
+                    ->where(function ($w) {
+                        $w->whereColumn('lebih_baru.created_at', '>', 'reviews.created_at')
+                            ->orWhere(function ($t) {
+                                $t->whereColumn('lebih_baru.created_at', 'reviews.created_at')
+                                    ->whereColumn('lebih_baru.id', '>', 'reviews.id');
+                            });
+                    });
+            })
             ->latest()->latest('id')
             ->limit($limit)
             ->get()

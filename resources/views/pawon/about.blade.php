@@ -66,7 +66,7 @@
             @foreach ($ulasan as $u)
                 <blockquote class="review-card">
                     <div class="review-stars" role="img" aria-label="{{ $u['rating'] }} dari 5 bintang">{{ str_repeat('★', $u['rating']) . str_repeat('☆', 5 - $u['rating']) }}</div>
-                    <p>&ldquo;{{ $u['komentar'] }}&rdquo;</p>
+                    <p>{{ $u['komentar'] }}</p>
                     <cite>{{ $u['nama'] }} · {{ $u['menu'] }}</cite>
                 </blockquote>
             @endforeach

@@ -43,17 +43,20 @@ class AboutStatsTest extends TestCase
     {
         Review::query()->delete();
         $budi = User::factory()->create(['nama' => 'Budi Santoso']);
-        $booking = Booking::factory()->for($budi)->selesai()->withItems(4)->create();
-        [$m1, $m2, $m3, $m4] = $booking->items->pluck('menu_id')->all();
-        $buat = fn ($menu, $rating, $komentar, $menitLalu) => Review::create([
-            'user_id' => $budi->id, 'menu_id' => $menu, 'booking_id' => $booking->id,
+        $citra = User::factory()->create(['nama' => 'Citra Dewi']);
+        $booking = Booking::factory()->for($budi)->selesai()->withItems(3)->create();
+        $bookingCitra = Booking::factory()->for($citra)->selesai()->withItems(1)->create();
+        [$m2, $m3, $m4] = $booking->items->pluck('menu_id')->all();
+        $m1 = $bookingCitra->items->first()->menu_id;
+        $buat = fn ($user, $b, $menu, $rating, $komentar, $menitLalu) => Review::create([
+            'user_id' => $user->id, 'menu_id' => $menu, 'booking_id' => $b->id,
             'rating' => $rating, 'komentar' => $komentar,
         ])->forceFill(['created_at' => now()->subMinutes($menitLalu)])->save();
 
-        $buat($m1, 5, 'Lama tapi bagus', 30);
-        $buat($m2, 3, 'Biasa saja', 1);       // rating < 4: tidak tampil
-        $buat($m3, 5, null, 2);               // tanpa komentar: tidak tampil
-        $buat($m4, 4, 'Terbaru', 3);
+        $buat($citra, $bookingCitra, $m1, 5, 'Lama tapi bagus', 30);
+        $buat($budi, $booking, $m2, 3, 'Biasa saja', 1);       // rating < 4: tidak tampil
+        $buat($budi, $booking, $m3, 5, null, 2);               // tanpa komentar: tidak tampil
+        $buat($budi, $booking, $m4, 4, 'Terbaru', 3);
 
         $ulasan = app(AboutStats::class)->ulasanPilihan();
 
@@ -62,5 +65,31 @@ class AboutStatsTest extends TestCase
         $this->assertSame(Menu::find($m4)->nama_menu, $ulasan[0]['menu']);
         $this->assertSame(4, $ulasan[0]['rating']);
         $this->assertCount(1, app(AboutStats::class)->ulasanPilihan(1));
+    }
+
+    public function test_featured_reviews_show_one_review_per_customer(): void
+    {
+        Review::query()->delete();
+        $ani = User::factory()->create(['nama' => 'Ani Lestari']);
+        $bayu = User::factory()->create(['nama' => 'Bayu Pratama']);
+        $bookingAni = Booking::factory()->for($ani)->selesai()->withItems(3)->create();
+        $bookingBayu = Booking::factory()->for($bayu)->selesai()->withItems(2)->create();
+        $buat = fn ($user, $booking, $menu, $komentar, $menitLalu) => Review::create([
+            'user_id' => $user->id, 'menu_id' => $menu, 'booking_id' => $booking->id,
+            'rating' => 5, 'komentar' => $komentar,
+        ])->forceFill(['created_at' => now()->subMinutes($menitLalu)])->save();
+
+        [$a1, $a2, $a3] = $bookingAni->items->pluck('menu_id')->all();
+        [$b1, $b2] = $bookingBayu->items->pluck('menu_id')->all();
+        $buat($ani, $bookingAni, $a1, 'A1', 1);
+        $buat($ani, $bookingAni, $a2, 'A2', 2);
+        $buat($ani, $bookingAni, $a3, 'A3', 3);
+        $buat($bayu, $bookingBayu, $b1, 'B1', 10);
+        $buat($bayu, $bookingBayu, $b2, '', 0);   // komentar kosong: tidak tampil
+
+        $ulasan = app(AboutStats::class)->ulasanPilihan();
+
+        $this->assertSame(['A1', 'B1'], array_column($ulasan, 'komentar'));
+        $this->assertSame(['Ani', 'Bayu'], array_column($ulasan, 'nama'));
     }
 }
