@@ -14,9 +14,9 @@ class PageController extends Controller
     {
     }
 
-    public function home(): View
+    public function home(AboutStats $stats): View
     {
-        return view('pawon.home', ['menu' => $this->catalog->all()]);
+        return view('pawon.home', ['menu' => $this->catalog->all(), 'angka' => $stats->angka()]);
     }
 
     public function about(AboutStats $stats): View

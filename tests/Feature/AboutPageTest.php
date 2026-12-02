@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Booking;
+use App\Models\Menu;
 use App\Models\Review;
 use App\Models\User;
 use App\Support\AboutStats;
@@ -65,5 +66,18 @@ class AboutPageTest extends TestCase
             ->assertDontSee('Mereka sudah merasakannya')
             ->assertDontSee('dari 0 ulasan')
             ->assertSee('Menu rumahan');
+    }
+
+    public function test_home_and_about_show_the_same_numbers(): void
+    {
+        Menu::where('slug', 'pepes-tuna')->update(['tersedia' => false]);
+        $angka = app(AboutStats::class)->angka();
+
+        foreach (['/', '/tentang-kami'] as $url) {
+            $this->get($url)->assertOk()
+                ->assertSee("dari {$angka['ulasan']} ulasan")
+                ->assertSeeInOrder([(string) $angka['menu'], 'Menu rumahan'])
+                ->assertDontSee('40+');
+        }
     }
 }
