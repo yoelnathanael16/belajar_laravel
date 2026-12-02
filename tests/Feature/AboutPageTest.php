@@ -68,20 +68,28 @@ class AboutPageTest extends TestCase
             ->assertSee('Menu rumahan');
     }
 
-    public function test_home_and_about_show_the_same_numbers(): void
+    public function test_home_and_about_show_the_same_intro_and_numbers(): void
     {
         Menu::where('slug', 'pepes-tuna')->update(['tersedia' => false]);
         $angka = app(AboutStats::class)->angka();
 
         foreach (['/', '/tentang-kami'] as $url) {
-            $respons = $this->get($url)->assertOk()
+            $this->get($url)->assertOk()
+                ->assertSee('Setiap rasa ada ceritanya')
+                ->assertSee('di tengah taman yang lapang untuk acara bersama')
                 ->assertSee('<b>'.number_format($angka['rating'], 1).'</b>dari '.$angka['ulasan'].' ulasan', false)
                 ->assertSee("<b>{$angka['menu']}</b>Menu rumahan", false)
+                ->assertSee("<b>{$angka['tamu']}</b>Tamu per acara", false)
                 ->assertDontSee('40+');
-
-            if ($url === '/') {
-                $respons->assertDontSee('35-100+');
-            }
         }
+
+        // Di Beranda judulnya h2 (h1 dipakai hero) dan ada tautan ke halaman Tentang Kami
+        $this->get('/')
+            ->assertSee('<h2>Setiap rasa ada ceritanya</h2>', false)
+            ->assertSee('href="'.route('about').'"', false)
+            ->assertSee('Selengkapnya tentang kami');
+        $this->get('/tentang-kami')
+            ->assertSee('<h1>Setiap rasa ada ceritanya</h1>', false)
+            ->assertDontSee('Selengkapnya tentang kami');
     }
 }

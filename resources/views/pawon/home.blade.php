@@ -21,16 +21,8 @@
     </section>
 
     <section class="band paper">
-        <div class="about">
-            <div class="about-photo">
-                <img src="{{ Vite::asset('resources/images/pawon/about.jpg') }}" alt="Sajian prasmanan" loading="lazy">
-            </div>
-            <div class="about-text">
-                <h2>Tentang Kami</h2>
-                <p class="lead">Pawon berarti dapur dalam bahasa Jawa, dan di sinilah rasa Jawa yang hangat kami jaga. Pawon Ratu Roso menyajikan sayur, lauk, dan jajanan rumahan dengan bumbu yang mengingatkan Anda pada masakan nenek. Rasakan kenikmatan sederhana yang membuat rindu untuk kembali.</p>
-                @include('pawon.partials.stats', ['angka' => $angka])
-            </div>
-        </div>
+        {{-- Sama dengan pembuka halaman Tentang Kami --}}
+        @include('pawon.partials.about-intro', ['angka' => $angka, 'judul' => 'h2', 'tautan' => true])
     </section>
 
     <section class="wrap wide band">

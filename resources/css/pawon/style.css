@@ -227,19 +227,19 @@ em{font-style:italic}
 .about-text h2{margin-bottom:var(--s-5)}
 /* judul halaman di kanvas terbuka (Tentang Kami, Hubungi Kami) */
 .about-text h1,.contact h1{font-size:var(--role-h1);margin-bottom:var(--s-5)}
-.lead{font:400 var(--role-lead)/1.45 var(--font-head);color:var(--ink);max-width:32ch}
 .stats{display:flex;gap:var(--s-7);margin-top:var(--s-7);padding-top:var(--s-5);border-top:1px solid var(--line)}
 .stats b{display:block;font:400 var(--t-4xl)/1 var(--font-head);color:var(--clay);margin-bottom:var(--s-1)}
 .stats div{font-size:var(--role-meta);color:var(--muted);line-height:1.35}
 
-/* Halaman Tentang Kami: semua lewat modifier supaya bagian Tentang Kami di Beranda tidak berubah */
 .eyebrow{color:var(--clay);margin-bottom:var(--s-3)}
-/* pembuka: teks di kiri, foto mendatar di kanan */
+/* pembuka Tentang Kami (partial about-intro, dipakai di halaman Tentang Kami dan Beranda): teks di kiri, foto mendatar di kanan */
 .about-intro{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s-7)}
 .about-intro .about-photo img{aspect-ratio:4/3}
 .about-intro .intro{font-size:var(--role-intro);max-width:46ch;color:var(--muted)}
 /* "35-100+" tidak boleh patah di tanda hubung */
 .about-intro .stats b{white-space:nowrap}
+/* tautan ke halaman Tentang Kami, hanya di Beranda */
+.about-more{display:inline-block;margin-top:var(--s-5)}
 
 /* fasilitas: mosaik foto, teks di atas foto dengan gradasi gelap supaya terbaca */
 .facilities-head{margin-bottom:var(--s-6)}
@@ -768,7 +768,6 @@ label input,label textarea,label select{margin-top:var(--s-2);font-weight:400}
 @media (max-width:980px){
     /* minmax(0,1fr): kolom tidak boleh melebar mengikuti isi yang panjang (mis. kartu pesanan di Profil) */
     .hero,.about,.bookband,.contact,.prof{grid-template-columns:minmax(0,1fr)}
-    .lead{text-align:left}
     .infos{grid-template-columns:1fr 1fr}
     .foot{grid-template-columns:1fr 1fr}
     .foot>.foot-col:first-child{grid-column:1/-1}
