@@ -1,0 +1,100 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Menu;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class ImportMenuFotoTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected $seed = true;
+
+    private string $folder;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Storage::fake('public');
+        $this->folder = sys_get_temp_dir().'/foto-pawon-test-'.uniqid();
+        mkdir($this->folder);
+    }
+
+    protected function tearDown(): void
+    {
+        foreach (glob($this->folder.'/*') ?: [] as $f) {
+            unlink($f);
+        }
+        @rmdir($this->folder);
+        parent::tearDown();
+    }
+
+    private function buatFoto(string $nama, int $w = 100, int $h = 100): void
+    {
+        $im = imagecreatetruecolor($w, $h);
+        imagejpeg($im, $this->folder.'/'.$nama);
+    }
+
+    public function test_imports_and_resizes_mapped_photos(): void
+    {
+        $this->buatFoto('Ayam Goreng.jpg', 2000, 4000);
+
+        $this->artisan('menu:import-foto', ['folder' => $this->folder])->assertExitCode(0);
+
+        $foto = Menu::where('slug', 'ayam-goreng')->value('foto');
+        $this->assertStringStartsWith('menu/', $foto);
+        Storage::disk('public')->assertExists($foto);
+        [$w, $h] = getimagesize(Storage::disk('public')->path($foto));
+        $this->assertSame(1200, $h);
+        $this->assertSame(600, $w);
+    }
+
+    public function test_one_file_fills_several_menus_with_separate_copies(): void
+    {
+        $this->buatFoto('Tempe Mendoan.jpg');
+
+        $this->artisan('menu:import-foto', ['folder' => $this->folder])->assertExitCode(0);
+
+        $a = Menu::where('slug', 'mendoan')->value('foto');
+        $b = Menu::where('slug', 'mendoan-12k')->value('foto');
+        $this->assertNotSame($a, $b);
+        Storage::disk('public')->assertExists($a);
+        Storage::disk('public')->assertExists($b);
+    }
+
+    public function test_replaces_previous_upload_but_keeps_bundled_photo(): void
+    {
+        Storage::disk('public')->put('menu/lama.jpg', 'x');
+        Menu::where('slug', 'botok-ontong')->update(['foto' => 'menu/lama.jpg']);
+        $this->assertSame('garang.jpg', Menu::where('slug', 'garang-asem')->value('foto'));
+        $bawaan = resource_path('images/pawon/garang.jpg');
+        $this->buatFoto('Botok Ontong.jpg');
+        $this->buatFoto('Garang Asem.jpg');
+
+        $this->artisan('menu:import-foto', ['folder' => $this->folder])->assertExitCode(0);
+
+        Storage::disk('public')->assertMissing('menu/lama.jpg');
+        $this->assertStringStartsWith('menu/', Menu::where('slug', 'garang-asem')->value('foto'));
+        $this->assertFileExists($bawaan);
+    }
+
+    public function test_missing_files_are_skipped(): void
+    {
+        $this->buatFoto('Weci.jpg');
+
+        $this->artisan('menu:import-foto', ['folder' => $this->folder])->assertExitCode(0);
+
+        $this->assertSame(1, Menu::where('foto', 'like', 'menu/%')->count());
+        $this->assertStringStartsWith('menu/', Menu::where('slug', 'weci')->value('foto'));
+    }
+
+    public function test_fails_when_folder_missing(): void
+    {
+        $this->artisan('menu:import-foto', ['folder' => $this->folder.'/tidak-ada'])->assertExitCode(1);
+
+        $this->assertSame(0, Menu::where('foto', 'like', 'menu/%')->count());
+    }
+}
