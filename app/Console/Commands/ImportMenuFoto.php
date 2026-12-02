@@ -59,14 +59,18 @@ class ImportMenuFoto extends Command
 
     public function handle(): int
     {
-        if (! extension_loaded('gd')) {
-            $this->error('Ekstensi GD belum aktif.');
+        if (! extension_loaded('gd') || ! function_exists('imagecreatefromjpeg')) {
+            $this->error('Ekstensi GD (dengan dukungan JPEG) belum aktif.');
 
             return self::FAILURE;
         }
 
+        if (! function_exists('exif_read_data')) {
+            $this->warn('Ekstensi exif tidak aktif: foto tidak akan diputar otomatis sesuai orientasi.');
+        }
+
         $folder = $this->argument('folder');
-        if (! str_starts_with($folder, '/')) {
+        if (! is_dir($folder) && is_dir(base_path($folder))) {
             $folder = base_path($folder);
         }
         if (! is_dir($folder)) {
@@ -99,12 +103,19 @@ class ImportMenuFoto extends Command
                     continue;
                 }
 
+                // Tulis file baru dulu; bila gagal, foto lama tetap utuh.
+                $baru = 'menu/'.Str::random(40).'.jpg';
+                if (! Storage::disk('public')->put($baru, $isi)) {
+                    $this->warn("Dilewati, gagal menulis foto untuk menu: {$slug}");
+
+                    continue;
+                }
+
                 // Foto unggahan lama dihapus; foto bawaan (tanpa folder) tetap di resources.
                 if ($menu->foto && str_contains($menu->foto, '/')) {
                     Storage::disk('public')->delete($menu->foto);
                 }
-                $menu->foto = 'menu/'.Str::random(40).'.jpg';
-                Storage::disk('public')->put($menu->foto, $isi);
+                $menu->foto = $baru;
                 $menu->save();
                 $diperbarui++;
             }

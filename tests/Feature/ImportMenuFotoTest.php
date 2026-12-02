@@ -81,6 +81,26 @@ class ImportMenuFotoTest extends TestCase
         $this->assertFileExists($bawaan);
     }
 
+    public function test_failed_write_keeps_old_upload_and_menu_unchanged(): void
+    {
+        $disk = Storage::disk('public');
+        $disk->put('menu/lama.jpg', 'x');
+        Menu::where('slug', 'botok-ontong')->update(['foto' => 'menu/lama.jpg']);
+        $this->buatFoto('Botok Ontong.jpg');
+
+        // put() gagal diam-diam (return false) seperti disk dengan throw => false.
+        $rusak = \Mockery::mock($disk)->makePartial();
+        $rusak->shouldReceive('put')->andReturn(false);
+        Storage::set('public', $rusak);
+
+        $this->artisan('menu:import-foto', ['folder' => $this->folder])
+            ->expectsOutputToContain('gagal menulis foto')
+            ->assertExitCode(0);
+
+        $this->assertSame('menu/lama.jpg', Menu::where('slug', 'botok-ontong')->value('foto'));
+        $this->assertTrue($disk->exists('menu/lama.jpg'));
+    }
+
     public function test_missing_files_are_skipped(): void
     {
         $this->buatFoto('Weci.jpg');
@@ -100,6 +120,10 @@ class ImportMenuFotoTest extends TestCase
 
     public function test_applies_exif_orientation_so_photo_is_upright(): void
     {
+        if (! function_exists('exif_read_data')) {
+            $this->markTestSkipped('ext-exif tidak aktif');
+        }
+
         // 200x100, sudut kiri-atas merah; Orientation=6 artinya putar 90 derajat searah jarum jam.
         $im = imagecreatetruecolor(200, 100);
         imagefilledrectangle($im, 0, 0, 199, 99, imagecolorallocate($im, 255, 255, 255));
