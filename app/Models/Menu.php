@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
 
 class Menu extends Model
@@ -44,13 +43,14 @@ class Menu extends Model
 
     /**
      * URL foto. Nama file saja (mis. "botok.jpg") = foto bawaan di resources/images/pawon,
-     * path dengan folder (mis. "menu/abc.jpg") = foto yang diunggah admin ke disk public.
+     * path dengan folder (mis. "menu/abc.jpg") = foto yang diunggah admin ke disk public,
+     * diberi URL relatif terhadap host permintaan (bukan APP_URL) agar benar di localhost:port mana pun.
      */
     protected function fotoUrl(): Attribute
     {
         return Attribute::get(fn () => match (true) {
             ! $this->foto => null,
-            str_contains($this->foto, '/') => Storage::disk('public')->url($this->foto),
+            str_contains($this->foto, '/') => asset('storage/'.$this->foto),
             default => Vite::asset("resources/images/pawon/{$this->foto}"),
         });
     }

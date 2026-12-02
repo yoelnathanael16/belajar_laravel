@@ -29,6 +29,19 @@ class MenuCatalogTest extends TestCase
         $this->assertSame($idSebelum, Menu::orderBy('slug')->pluck('id', 'slug')->all());
     }
 
+    public function test_uploaded_menu_photo_url_follows_request_host_and_port(): void
+    {
+        Menu::factory()->tersedia()->create(['nama_menu' => 'Nasi Uji Foto', 'foto' => 'menu/abc.jpg']);
+
+        // APP_URL tanpa port, tetapi halaman dibuka di localhost:8011 seperti php artisan serve
+        config(['app.url' => 'http://localhost']);
+
+        // Data menu ditulis @json, jadi garis miring di-escape: http:\/\/localhost:8011\/storage\/...
+        $this->get('http://localhost:8011/menu')
+            ->assertOk()
+            ->assertSee(str_replace('/', '\/', 'http://localhost:8011/storage/menu/abc.jpg'), false);
+    }
+
     public function test_reseeding_keeps_menus_hidden_by_admin_hidden(): void
     {
         Menu::where('slug', 'pepes-tuna')->update(['tersedia' => false]);
