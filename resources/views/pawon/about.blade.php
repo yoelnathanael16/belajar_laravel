@@ -10,12 +10,11 @@
         @include('pawon.partials.about-intro', ['angka' => $angka, 'judul' => 'h1'])
     </section>
 
-    {{-- Fasilitas: satu foto besar di kiri, dua foto bertumpuk di kanan --}}
+    {{-- Fasilitas: dua foto tinggi di kiri (saung, taman), dua foto bertumpuk di kanan --}}
     <section class="band paper facilities">
         <div class="facilities-head">
-            <p class="eyebrow">Fasilitas</p>
             <h2>Ruang lapang untuk acara bersama</h2>
-            <p class="intro">Dari makan bersama sampai foto rombongan, semua ada di satu tempat.</p>
+            <p class="subjudul">Saung makan, area taman, spot foto, dan playground anak ada di satu tempat, cukup luas untuk acara rombongan.</p>
         </div>
         <div class="mosaic">
             <figure class="mosaic-tile is-big">
@@ -23,6 +22,13 @@
                 <figcaption>
                     <h3>Area Makan Luas</h3>
                     <p>Saung bambu dan meja kayu panjang, teduh untuk satu rombongan.</p>
+                </figcaption>
+            </figure>
+            <figure class="mosaic-tile is-big">
+                <img src="{{ Vite::asset('resources/images/pawon/taman.jpeg') }}" alt="Meja dan bangku kayu di taman berkerikil yang teduh" loading="lazy">
+                <figcaption>
+                    <h3>Area Taman</h3>
+                    <p>Makan santai di bawah pepohonan.</p>
                 </figcaption>
             </figure>
             <figure class="mosaic-tile">
@@ -50,8 +56,8 @@
     @if (count($ulasan))
         <section class="wrap band testimonials">
             <header>
-                <p class="eyebrow">Kata Pelanggan</p>
                 <h2>Mereka sudah merasakannya</h2>
+                <p class="subjudul">Ulasan dari pelanggan yang sudah mengadakan acara di Pawon Ratu Roso.</p>
             </header>
             @foreach ($ulasan as $u)
                 <blockquote class="review-card">

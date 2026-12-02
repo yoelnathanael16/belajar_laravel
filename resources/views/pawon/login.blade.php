@@ -6,6 +6,9 @@
 @section('body_class', 'authpage')
 
 @section('content')
+    <figure class="authphoto">
+        <img src="{{ Vite::asset('resources/images/pawon/lorong-bambu.jpeg') }}" alt="Lorong beratap anyaman bambu menuju taman Pawon Ratu Roso">
+    </figure>
     <section class="authbox">
         <h1>Selamat Datang Kembali</h1>
         <p>Senang bertemu Anda lagi. Masuk untuk melanjutkan.</p>

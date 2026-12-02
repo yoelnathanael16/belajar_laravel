@@ -42,7 +42,7 @@ class Menu extends Model
     }
 
     /**
-     * URL foto. Nama file saja (mis. "botok.jpg") = foto bawaan di resources/images/pawon,
+     * URL foto. Nama file saja (mis. "botok-ontong.jpg") = foto bawaan di resources/images/pawon,
      * path dengan folder (mis. "menu/abc.jpg") = foto yang diunggah admin ke disk public,
      * diberi URL relatif terhadap host permintaan (bukan APP_URL) agar benar di localhost:port mana pun.
      */

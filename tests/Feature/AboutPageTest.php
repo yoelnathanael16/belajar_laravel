@@ -76,7 +76,7 @@ class AboutPageTest extends TestCase
         foreach (['/', '/tentang-kami'] as $url) {
             $this->get($url)->assertOk()
                 ->assertSee('Setiap rasa ada ceritanya')
-                ->assertSee('di tengah taman yang lapang untuk acara bersama')
+                ->assertSee('Rumah makan Jawa dengan masakan rumahan dan taman luas')
                 ->assertSee('<b>'.number_format($angka['rating'], 1).'</b>dari '.$angka['ulasan'].' ulasan', false)
                 ->assertSee("<b>{$angka['menu']}</b>Menu rumahan", false)
                 ->assertSee("<b>{$angka['tamu']}</b>Tamu per acara", false)

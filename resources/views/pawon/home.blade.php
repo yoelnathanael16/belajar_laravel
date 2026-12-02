@@ -44,10 +44,10 @@
             <p>Pesan tempat hanya dalam hitungan detik. Setelah itu, tinggal datang, duduk, dan nikmati.</p>
             <a class="btn btn-lg" href="{{ route('booking') }}">Booking Meja</a>
         </div>
-        {{-- kolase foto seperti di desain Figma; tambah foto di sini bila sudah ada --}}
+        {{-- kolase foto seperti di desain Figma: dua tempat duduk yang bisa dipesan --}}
         <div class="collage">
-            <img src="{{ Vite::asset('resources/images/pawon/gallery.jpg') }}" alt="Taman dan gazebo" loading="lazy">
-            <img src="{{ Vite::asset('resources/images/pawon/hero.jpg') }}" alt="Bagian depan Pawon Ratu Roso" loading="lazy">
+            <img src="{{ Vite::asset('resources/images/pawon/pendopo.jpeg') }}" alt="Meja dan bangku di pendopo joglo berdinding ukiran kayu" loading="lazy">
+            <img src="{{ Vite::asset('resources/images/pawon/meja-saung.jpeg') }}" alt="Deretan meja dan bangku kayu di saung beratap anyaman bambu" loading="lazy">
         </div>
     </section>
 @endsection

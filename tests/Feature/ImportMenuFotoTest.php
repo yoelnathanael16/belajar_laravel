@@ -69,8 +69,8 @@ class ImportMenuFotoTest extends TestCase
     {
         Storage::disk('public')->put('menu/lama.jpg', 'x');
         Menu::where('slug', 'botok-ontong')->update(['foto' => 'menu/lama.jpg']);
-        $this->assertSame('garang.jpg', Menu::where('slug', 'garang-asem')->value('foto'));
-        $bawaan = resource_path('images/pawon/garang.jpg');
+        $this->assertSame('garang-asem.jpg', Menu::where('slug', 'garang-asem')->value('foto'));
+        $bawaan = resource_path('images/pawon/garang-asem.jpg');
         $this->buatFoto('Botok Ontong.jpg');
         $this->buatFoto('Garang Asem.jpg');
 

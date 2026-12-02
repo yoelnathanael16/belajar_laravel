@@ -18,7 +18,7 @@ class ImportMenuFoto extends Command
 
     /** Nama file => slug menu. Satu file bisa untuk beberapa menu. */
     public const PETA = [
-        'Ayam Bakar Bumbu Rujak.jpg' => ['ayam-rujak'],
+        'Ayam Bakar Bumbu Rujak.jpg' => ['ayam-bakar'],
         'Ayam Goreng.jpg' => ['ayam-goreng'],
         'Bakwan Jagung.jpg' => ['bakwan', 'bakwan-12k'],
         'Botok Jamur.jpg' => ['botok-jamur'],

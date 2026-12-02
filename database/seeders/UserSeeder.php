@@ -23,6 +23,7 @@ class UserSeeder extends Seeder
             'no_whatsapp' => '081298765432',
         ]);
 
-        User::factory()->customer()->count(10)->create();
+        // Cukup banyak pelanggan supaya setiap menu bisa punya 8-15 ulasan (satu ulasan per pelanggan per menu)
+        User::factory()->customer()->count(25)->create();
     }
 }
