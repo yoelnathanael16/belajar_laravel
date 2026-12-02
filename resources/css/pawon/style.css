@@ -41,7 +41,7 @@ h3{line-height:var(--lh-head);letter-spacing:0}
 h1,h2,h3{margin:0}
 p{margin:0;text-wrap:pretty}
 /* label huruf besar: satu gaya untuk semua (kategori kecil di Menu, judul kolom footer, data profil) */
-.label,.sec h3.sub,.foot h3,.pinfo dt{
+.label,.eyebrow,.sec h3.sub,.foot h3,.pinfo dt{
     font:600 var(--role-label)/1.3 var(--font-body);
     text-transform:uppercase;
     letter-spacing:.08em
@@ -231,6 +231,67 @@ em{font-style:italic}
 .stats{display:flex;gap:var(--s-7);margin-top:var(--s-7);padding-top:var(--s-5);border-top:1px solid var(--line)}
 .stats b{display:block;font:400 var(--t-4xl)/1 var(--font-head);color:var(--clay);margin-bottom:var(--s-1)}
 .stats div{font-size:var(--role-meta);color:var(--muted);line-height:1.35}
+
+/* Halaman Tentang Kami: semua lewat modifier supaya bagian Tentang Kami di Beranda tidak berubah */
+.eyebrow{color:var(--clay);margin-bottom:var(--s-3)}
+/* pembuka: teks di kiri, foto mendatar di kanan */
+.about-intro{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s-7)}
+.about-intro .about-photo img{aspect-ratio:4/3}
+.about-intro .intro{font-size:var(--role-intro);max-width:46ch;color:var(--muted)}
+/* "35-100+" tidak boleh patah di tanda hubung */
+.about-intro .stats b{white-space:nowrap}
+
+/* fasilitas: mosaik foto, teks di atas foto dengan gradasi gelap supaya terbaca */
+.facilities-head{margin-bottom:var(--s-6)}
+.facilities-head h2{margin-bottom:var(--s-2)}
+.facilities-head .intro{max-width:56ch;color:var(--muted)}
+.mosaic{
+    display:grid;
+    grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
+    grid-template-rows:1fr 1fr;
+    gap:var(--s-4);
+    height:clamp(380px,40vw,520px)
+}
+.mosaic-tile{position:relative;margin:0;overflow:hidden;border-radius:var(--r-lg);background:var(--well)}
+.mosaic-tile.is-big{grid-row:1/3}
+.mosaic-tile img{width:100%;height:100%;object-fit:cover}
+.mosaic-tile figcaption{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:var(--s-7) var(--s-5) var(--s-4);
+    background:linear-gradient(transparent,rgb(40 22 10 / .85))
+}
+.mosaic-tile h3{font-size:var(--role-h3);color:var(--on-wood);margin-bottom:var(--s-1)}
+.mosaic-tile p{font-size:var(--role-meta);line-height:var(--lh-meta);color:var(--on-wood-muted)}
+/* info parkir dan jam buka: pil rata tengah, tanpa ikon */
+.facility-notes{list-style:none;margin-top:var(--s-5);padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s-3)}
+.facility-notes li{
+    background:var(--cream);border:1px solid var(--line);border-radius:var(--r-pill);
+    padding:var(--s-2) var(--s-4);font-size:var(--role-meta);line-height:var(--lh-meta);color:var(--ink)
+}
+
+/* kata pelanggan: tiga kartu ulasan sebaris */
+.testimonials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5)}
+.testimonials>header{grid-column:1/-1}
+.testimonials h2{margin:0}
+.review-card{
+    display:flex;flex-direction:column;margin:0;padding:var(--s-5);
+    background:var(--paper);border-radius:var(--r-md);box-shadow:var(--sh-1)
+}
+.review-stars{color:var(--clay);letter-spacing:2px;margin-bottom:var(--s-3)}
+.review-card p{
+    font:400 var(--t-lg)/1.35 var(--font-head);color:var(--ink);margin-bottom:var(--s-4);
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden
+}
+.review-card cite{margin-top:auto;font-style:normal;font-size:var(--role-meta);color:var(--muted)}
+
+/* ajakan booking: teks di kiri, dua tombol sebaris di kanan (.bookband ditulis lagi karena gaya .bookband ada di bawah) */
+.bookband.about-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-5) var(--s-6)}
+.about-cta h2{color:var(--on-wood);margin-bottom:var(--s-2)}
+.bookband.about-cta p{max-width:none;margin-bottom:0}
+.about-cta .acts{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+/* tombol WhatsApp versi garis luar supaya Booking Meja tetap jadi tombol utama */
+.about-cta .btn.ghost{background:transparent;border:1.5px solid var(--on-wood-muted);color:var(--on-wood)}
+.about-cta .btn.ghost:hover{background:rgb(243 232 212 / .1);border-color:var(--on-wood)}
 
 /* ---------- kartu menu ---------- */
 /* kartu menu: foto penuh selebar kartu, garis tipis, tanpa bayangan (seperti menu cetak) */

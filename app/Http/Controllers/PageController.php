@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Booking;
+use App\Support\AboutStats;
 use App\Support\MenuCatalog;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -18,9 +19,9 @@ class PageController extends Controller
         return view('pawon.home', ['menu' => $this->catalog->all()]);
     }
 
-    public function about(): View
+    public function about(AboutStats $stats): View
     {
-        return view('pawon.about');
+        return view('pawon.about', ['angka' => $stats->angka(), 'ulasan' => $stats->ulasanPilihan()]);
     }
 
     public function menu(): View
