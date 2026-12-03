@@ -674,7 +674,6 @@ label input,label textarea,label select{margin-top:var(--s-2);font-weight:400}
 .row.off{background:var(--line);opacity:.6}
 .row.off .qty button{cursor:not-allowed;border-color:var(--muted);color:var(--muted)}
 .row.off .qty button:hover{background:var(--paper);color:var(--muted)}
-.rows-note{margin-top:var(--s-5)}
 
 .wizbar{display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);margin-top:var(--s-7)}
 #sum{color:var(--muted);font-variant-numeric:tabular-nums}
