@@ -35,7 +35,7 @@
             "price": 12000,
             "unit": "bungkus",
             "cat": "Menu Utama",
-            "img": "",
+            "img": "pepes-udang.jpg",
             "cold": 0,
             "tags": "seafood pedas"
         },
@@ -233,7 +233,7 @@
             "price": 12000,
             "unit": "paket",
             "cat": "Menu 12k|Sayur Kering",
-            "img": "",
+            "img": "terong.jpg",
             "cold": 0,
             "tags": "vegetarian"
         },
@@ -255,7 +255,7 @@
             "price": 12000,
             "unit": "paket",
             "cat": "Menu 12k|Sayur Kering",
-            "img": "",
+            "img": "daun-singkong.jpg",
             "cold": 0,
             "tags": "vegetarian sayur"
         },
@@ -266,7 +266,7 @@
             "price": 12000,
             "unit": "paket",
             "cat": "Menu 12k|Sayur Kering",
-            "img": "",
+            "img": "pare.jpg",
             "cold": 0,
             "tags": "vegetarian sayur"
         },
@@ -541,7 +541,7 @@
             "price": 7000,
             "unit": "gelas",
             "cat": "Menu Ombe'an",
-            "img": "",
+            "img": "teh.jpg",
             "cold": 8000,
             "tags": "minuman"
         },
@@ -552,7 +552,7 @@
             "price": 12000,
             "unit": "gelas",
             "cat": "Menu Ombe'an",
-            "img": "",
+            "img": "kopi.jpg",
             "cold": 13000,
             "tags": "kopi minuman"
         },
