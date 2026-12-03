@@ -130,7 +130,12 @@
   .chips{flex-wrap:nowrap;overflow-x:auto;max-height:none;scrollbar-width:none}
   .chips button{flex:none;min-height:36px;padding:0 var(--s-3)}
   .bot form{padding:var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom))}
-  .pg-booking .fab{bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 120px)}
+  /* Booking: tombol chat duduk di bar Kembali/Lanjut (ruangnya disisakan di kanan bar), bukan melayang di atas
+     daftar menu, supaya tidak menutupi tombol + dan -. Tamu (tanpa form) dan layar sukses memakai posisi biasa. */
+  .pg-booking:has(.wiz:not(.is-done)) .fab{bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + var(--s-3) - 4px)}
+  .pg-booking .wizbar{padding-right:calc(var(--s-4) + 56px + var(--s-3));gap:var(--s-2) var(--s-3)}
+  /* bar jadi lebih sempit: padding tombol dikecilkan supaya Kembali dan Lanjut tetap sebaris */
+  .pg-booking .wizbar .btn{padding:var(--s-3) var(--s-4)}
   body.chat-open{overflow:hidden}
   body.chat-open .tabbar{display:none}
 }

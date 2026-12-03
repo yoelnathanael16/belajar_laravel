@@ -20,7 +20,10 @@ const today=new Date(),iso=d=>d.toISOString().slice(0,10),fd=s=>{const[y,m,d]=s.
 /* menu khusus Sabtu & Minggu tidak bisa dipilih untuk tanggal hari kerja (server juga menolaknya) */
 const weekend=()=>{const d=new Date(S.date+'T00:00').getDay();return d===0||d===6};
 const offMenu=m=>m.weekend&&!weekend();
-const qtyRow=(m,k,label,price)=>{const off=offMenu(m);return`<div class="row${off?' off':''}"><div><b>${P.esc(label)}</b><small>${P.fmt(price)}/${m.unit}${off?' · hanya untuk acara Sabtu & Minggu':m.weekend?' (Sabtu & Minggu)':''}</small></div><div class="qty"><button data-i="${k}" data-d="-1" aria-label="Kurangi ${P.esc(label)}"${off?' disabled':''}>−</button><span>${S.qty[k]||0}</span><button data-i="${k}" data-d="1" aria-label="Tambah ${P.esc(label)}"${off?' disabled':''}>+</button></div></div>`};
+/* jumlah bisa diketik langsung (mis. 100 porsi) atau lewat tombol +/-; batas sama dengan validasi server */
+const QMAX=500,clampQ=v=>Math.min(QMAX,Math.max(0,parseInt(v,10)||0));
+const sumHtml=()=>{const n=items().reduce((a,x)=>a+x.q,0);return n?`<b>${n} porsi</b> dipilih · Total <b>${P.fmt(total())}</b>`:'Belum ada menu dipilih'};
+const qtyRow=(m,k,label,price)=>{const off=offMenu(m);return`<div class="row${off?' off':''}"><div><b>${P.esc(label)}</b><small>${P.fmt(price)}/${m.unit}${off?' · hanya untuk acara Sabtu & Minggu':m.weekend?' (Sabtu & Minggu)':''}</small></div><div class="qty"><button data-i="${k}" data-d="-1" aria-label="Kurangi ${P.esc(label)}"${off?' disabled':''}>−</button><input type="number" class="qn" data-k="${k}" value="${S.qty[k]||0}" min="0" max="${QMAX}" inputmode="numeric" aria-label="Jumlah ${P.esc(label)}"${off?' disabled':''}><button data-i="${k}" data-d="1" aria-label="Tambah ${P.esc(label)}"${off?' disabled':''}>+</button></div></div>`};
 const menuRows=m=>{const n=m.name.replace('12k','');return m.cold?qtyRow(m,m.id,n+' · Panas',m.price)+qtyRow(m,m.id+'|d',n+' · Dingin',m.cold):qtyRow(m,m.id,n,m.price)};
 const canNext=()=>[S.ev,S.g,S.date&&S.time,items().length,S.agree][S.step];
 /* pilihan pembayaran awal di langkah Konfirmasi: DP minimal atau lunas, lalu nominal yang ditransfer dan sisanya */
@@ -40,7 +43,7 @@ function draw(){
  if(S.step===3){if(!S.cat)pane.innerHTML=`<h2>Pilih menu dan jumlahnya</h2><p class="small">Pilih kategori menu yang ingin Anda tambahkan</p><div class="cat2"><button class="opt" data-c="f"><span class="ic">${P.ICON.makanan}</span>Makanan<small>${P.menu.filter(m=>!m.drink).length} pilihan menu</small></button><button class="opt" data-c="d"><span class="ic">${P.ICON.minuman}</span>Minuman<small>${P.menu.filter(m=>m.drink).length} pilihan menu</small></button></div>`;
   else{const L=P.menu.filter(m=>(S.cat==='d')===m.drink),on=L.filter(m=>!offMenu(m)),off=L.filter(offMenu);
    pane.innerHTML=`<h2>Pilih menu dan jumlahnya</h2><p class="small"><a href="#" id="bc">\u2190 Pilih kategori</a></p><div class="rows">${on.map(menuRows).join('')}</div>${off.length?`<p class="small rows-note">Menu khusus Sabtu &amp; Minggu tidak bisa dipilih karena tanggal acara Anda (${fd(S.date)}) jatuh di hari kerja.</p><div class="rows">${off.map(menuRows).join('')}</div>`:''}`}
-  const n=items().reduce((a,x)=>a+x.q,0);sum.innerHTML=n?`<b>${n} porsi</b> dipilih \u00b7 Total <b>${P.fmt(total())}</b>`:'Belum ada menu dipilih'}
+  sum.innerHTML=sumHtml()}
  if(S.step===4)pane.innerHTML=`<h2>Konfirmasi dan kirim ke admin</h2><p class="small">Periksa kembali data Anda, lalu kirim ke WhatsApp admin untuk diproses</p><div class="sumt"><div><span>Jenis Acara</span><b>${S.ev}</b></div><div><span>Jumlah Tamu</span><b>${S.g}</b></div><div><span>Tanggal</span><b>${fd(S.date)}</b></div><div><span>Jam</span><b>${S.time}</b></div><div><span>Menu</span><b>${items().map(x=>`${P.esc(x.name)} x${x.q}`).join('<br>')}</b></div><div><span>Total</span><b>${P.fmt(total())}</b></div></div>${payBox(total())}<section class="terms"><h3>Syarat &amp; Ketentuan</h3>${terms}<label class="agree"><input type="checkbox" id="agree"${S.agree?' checked':''}> Saya sudah membaca dan setuju dengan Syarat &amp; Ketentuan, termasuk pembayaran yang tidak bisa dikembalikan.</label></section><p class="small">Admin akan membalas lewat WhatsApp untuk mengonfirmasi atau menolak pesanan meja Anda.</p>`;
  /* layar sukses: kode pesanan, langkah berikutnya (termasuk DP), lalu tombol */
  document.getElementById('wiz').classList.toggle('is-done',S.done);
@@ -61,9 +64,14 @@ pane.onclick=e=>{const t=e.target.closest('button,a');if(!t)return;
  if(t.id==='bc'){e.preventDefault();S.cat='';return draw()}
  if(t.dataset.v){S[S.step===0?'ev':'g']=t.dataset.v}
  else if(t.dataset.c){S.cat=t.dataset.c}
- else if(t.dataset.i){const i=t.dataset.i;S.qty[i]=Math.max(0,(S.qty[i]||0)+ +t.dataset.d)}
+ else if(t.dataset.i){const i=t.dataset.i;S.qty[i]=clampQ((S.qty[i]||0)+ +t.dataset.d)}
  else return;draw()};
-pane.onchange=e=>{if(e.target.id==='d'){S.date=e.target.value;
+/* ketik jumlah: total ikut berubah tiap ketikan tanpa menggambar ulang daftar (kursor tidak hilang) */
+pane.oninput=e=>{if(!e.target.classList.contains('qn'))return;S.qty[e.target.dataset.k]=clampQ(e.target.value);sum.innerHTML=sumHtml();next.disabled=!canNext()};
+/* pilih seluruh angka saat kolom diklik, jadi "0" langsung tertimpa angka baru */
+pane.addEventListener('focusin',e=>{if(e.target.classList.contains('qn'))e.target.select()});
+pane.onchange=e=>{if(e.target.classList.contains('qn')){e.target.value=S.qty[e.target.dataset.k]||0;return}
+ if(e.target.id==='d'){S.date=e.target.value;
   /* tanggal pindah ke hari kerja: menu khusus Sabtu & Minggu yang sudah dipilih dibuang */
   Object.keys(S.qty).forEach(k=>{if(offMenu(P.byId(k.split('|')[0])))delete S.qty[k]})}if(e.target.id==='t')S.time=e.target.value;if(e.target.id==='agree')S.agree=e.target.checked;if(e.target.name==='pay'){S.pay=e.target.value;const y=scrollY;draw();scrollTo(0,y);return}next.disabled=!canNext()};
 back.onclick=()=>{if(S.step===3&&S.cat){S.cat='';return draw()}S.step--;draw()};

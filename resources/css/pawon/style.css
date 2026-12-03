@@ -664,7 +664,10 @@ label input,label textarea,label select{margin-top:var(--s-2);font-weight:400}
 .row{background:var(--well);border-radius:var(--r-sm);padding:var(--s-3) var(--s-4);display:flex;justify-content:space-between;align-items:center;gap:var(--s-3)}
 .row small{display:block;color:var(--muted)}
 .qty{display:flex;align-items:center;gap:var(--s-3);font-variant-numeric:tabular-nums}
-.qty span{min-width:2ch;text-align:center;font-weight:700}
+/* kolom jumlah: bisa diketik; 16px supaya Safari HP tidak memperbesar halaman saat diketuk */
+.qty .qn{width:60px;min-height:36px;padding:var(--s-1);text-align:center;font:700 var(--t-base)/1 var(--font-body);font-variant-numeric:tabular-nums;background:var(--paper);-moz-appearance:textfield;appearance:textfield}
+.qty .qn::-webkit-outer-spin-button,.qty .qn::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.row.off .qty .qn{color:var(--muted);cursor:not-allowed}
 .qty button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--clay);background:var(--paper);color:var(--clay);font-size:var(--t-lg);line-height:1;cursor:pointer;transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
 .qty button:hover{background:var(--clay);color:#fff}
 /* menu khusus Sabtu & Minggu saat tanggal acara hari kerja: digelapkan dan tidak bisa dipilih */
