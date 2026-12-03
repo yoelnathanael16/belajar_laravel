@@ -34,7 +34,11 @@ class Booking extends Model
         'dikonfirmasi' => 'Diterima',
         'ditolak' => 'Ditolak',
         'selesai' => 'Selesai',
+        'dibatalkan' => 'Dibatalkan',
     ];
+
+    // Pesanan yang masih berjalan: bisa dibatalkan atau diganti tanggalnya
+    public const AKTIF = ['menunggu', 'dikonfirmasi'];
 
     protected $fillable = [
         'user_id',
@@ -47,6 +51,7 @@ class Booking extends Model
         'alasan_penolakan',
         'ketentuan_disetujui_at',
         'pembayaran',
+        'jadwal_diganti_at',
     ];
 
     protected function casts(): array
@@ -55,7 +60,22 @@ class Booking extends Model
             'tanggal' => 'date',
             'total_harga' => 'integer',
             'ketentuan_disetujui_at' => 'datetime',
+            'jadwal_diganti_at' => 'datetime',
         ];
+    }
+
+    /** Pelanggan boleh membatalkan sampai hari acara (pembayaran yang sudah masuk hangus, lihat Syarat & Ketentuan). */
+    public function bisaDibatalkan(): bool
+    {
+        return in_array($this->status, self::AKTIF, true) && $this->tanggal->gte(today());
+    }
+
+    /** Ganti tanggal satu kali, paling lambat H-BATAS_GANTI_TANGGAL_HARI sebelum acara. */
+    public function bisaGantiTanggal(): bool
+    {
+        return in_array($this->status, self::AKTIF, true)
+            && $this->jadwal_diganti_at === null
+            && $this->tanggal->gte(today()->addDays(self::BATAS_GANTI_TANGGAL_HARI));
     }
 
     /**
@@ -85,6 +105,25 @@ class Booking extends Model
     protected function jamLabel(): Attribute
     {
         return Attribute::get(fn () => str_replace(':', '.', substr($this->jam, 0, 5)));
+    }
+
+    /**
+     * Ringkasan pesanan yang terakhir berubah, untuk pop-up notifikasi admin dan pelanggan.
+     * Browser membandingkannya dengan ringkasan sebelumnya untuk tahu apa yang baru.
+     *
+     * @return list<array{id: int, kode: string, nama: string, status: string, label: string, jadwal: string}>
+     */
+    public static function ringkasNotifikasi($query): array
+    {
+        return $query->with('user:id,nama')->latest('updated_at')->limit(50)->get()
+            ->map(fn (self $b) => [
+                'id' => $b->id,
+                'kode' => $b->kode,
+                'nama' => $b->user->nama,
+                'status' => $b->status,
+                'label' => $b->statusLabel(),
+                'jadwal' => $b->tanggal->locale('id')->translatedFormat('j F Y') . ', ' . $b->jam_label . ' WIB',
+            ])->all();
     }
 
     public function statusLabel(): string

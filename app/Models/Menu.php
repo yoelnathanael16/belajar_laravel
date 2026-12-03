@@ -84,4 +84,10 @@ class Menu extends Model
     {
         return $this->hasMany(Review::class);
     }
+
+    /** Menu kategori "Menu Khusus Weekend" hanya bisa dipesan untuk acara hari Sabtu atau Minggu. */
+    public function hanyaAkhirPekan(): bool
+    {
+        return $this->kategori === 'Menu Khusus Weekend';
+    }
 }

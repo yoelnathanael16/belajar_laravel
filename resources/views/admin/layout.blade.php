@@ -8,9 +8,11 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Serif+Display&display=swap" rel="stylesheet">
-        @vite('resources/css/admin.css')
+        @vite(['resources/css/admin.css', 'resources/js/admin/notif.js'])
     </head>
-    <body>
+    {{-- pop-up booking baru dan pembatalan (resources/js/admin/notif.js) --}}
+    <body data-notif-url="{{ route('admin.notifications') }}" data-notif-key="{{ auth()->id() }}"
+          data-bookings-url="{{ route('admin.bookings.index') }}" data-diubah="{{ session('diubah') }}">
         <div class="adm">
             <aside class="side">
                 <div class="brand"><b>Pawon Ratu Roso</b><span>Panel Admin</span></div>

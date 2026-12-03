@@ -65,7 +65,7 @@ class ProfileOrdersTest extends TestCase
             'g' => '50-70 orang',
             'date' => '2026-12-09',
             'time' => '13.00 WIB',
-            'items' => [['id' => $botok->id, 'n' => 'Botok Ontong', 'q' => 40, 'r' => 0, 'c' => '']],
+            'items' => [['id' => $botok->id, 'n' => 'Botok Ontong', 'rv' => 'Botok Ontong', 'q' => 40, 'r' => 0, 'c' => '']],
             'total' => 40 * $botok->harga,
             'pay' => 'DP',
             'bayar' => min(Booking::DP_MINIMAL, 40 * $botok->harga),
@@ -73,6 +73,11 @@ class ProfileOrdersTest extends TestCase
             'status' => 'Menunggu konfirmasi',
             'open' => true,
             'reason' => null,
+            // tanggal tetap di atas: nilainya mengikuti hari tes dijalankan
+            'cancel' => $lama->bisaDibatalkan() ? route('bookings.cancel', $lama) : null,
+            'paid' => false,
+            'resched' => $lama->tanggal->gte(today()->addDays(Booking::BATAS_GANTI_TANGGAL_HARI)),
+            'reschedDone' => false,
         ], $orders[1]);
 
         $this->assertSame('Ditolak', $orders[0]['status']);

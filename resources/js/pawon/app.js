@@ -1,3 +1,5 @@
+/* pop-up status pesanan untuk akun yang sudah masuk (semua halaman memuat app.js) */
+import './notif.js';
 window.Pawon=window.Pawon||{};
 (function(P){
 /* konfigurasi dari Blade: halaman aktif (kunci lama, mis. 'menu.html') dan daftar URL rute */

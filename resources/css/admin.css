@@ -60,6 +60,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pill.dikonfirmasi{background:#dfe9cf;color:var(--gr)}
 .pill.selesai{background:#e8dcc6;color:#6b5640}
 .pill.ditolak{background:var(--pink);color:var(--red)}
+.pill.dibatalkan{background:#e4e0da;color:#6b6259}
 .muted{color:var(--muted);font-size:13px}
 .field{width:100%;background:var(--field);border:1px solid var(--edge);border-radius:8px;padding:9px 12px}
 .field:focus{outline:2px solid var(--br);outline-offset:1px}
@@ -117,6 +118,13 @@ td small{display:block;color:var(--muted);font-size:12px}
 .decide form{display:contents}
 .stack{display:grid;gap:10px;margin-top:22px}
 textarea.field{resize:vertical;min-height:70px}
+/* ganti jadwal dan batalkan: disembunyikan di balik <details> supaya tidak tertekan tanpa sengaja */
+.more{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.more summary{cursor:pointer;font-weight:700;color:var(--br)}
+.more form{display:grid;gap:10px;margin-top:12px}
+.resched .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.resched label{display:block;font-weight:700;font-size:13px}
+.resched .field{margin-top:6px}
 
 /* Kelola Menu */
 .menucard .scroll{max-height:calc(100vh - 210px)}
@@ -150,3 +158,12 @@ dialog .end{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
     .cols{grid-template-columns:1fr}
     .main{padding:24px 18px}
 }
+
+/* pop-up notifikasi pesanan (resources/js/notif.js) */
+.toasts{position:fixed;bottom:16px;right:16px;z-index:30;display:grid;gap:10px;width:min(360px,calc(100vw - 32px))}
+.toast{display:flex;gap:10px;align-items:flex-start;background:var(--card);color:var(--tx);border:1px solid var(--edge);border-left:4px solid var(--gr);border-radius:var(--r-md);box-shadow:var(--shadow);padding:14px 16px;font-size:13px}
+.toast>div{flex:1;min-width:0}
+.toast b{font-size:14px}
+.toast p{margin:4px 0 0;color:var(--muted)}
+.toast a{display:inline-block;margin-top:8px;font-weight:700;color:var(--br)}
+.toast button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:14px;padding:2px}

@@ -4,7 +4,7 @@
 
 @php
     // Label pendek untuk chip filter, urutan seperti di desain
-    $chip = ['menunggu' => 'Menunggu', 'dikonfirmasi' => 'Diterima', 'selesai' => 'Selesai', 'ditolak' => 'Ditolak'];
+    $chip = ['menunggu' => 'Menunggu', 'dikonfirmasi' => 'Diterima', 'selesai' => 'Selesai', 'ditolak' => 'Ditolak', 'dibatalkan' => 'Dibatalkan'];
 @endphp
 
 @section('content')
@@ -97,12 +97,15 @@
                 <div class="r"><span>Tanggal</span><span>{{ $dipilih->tanggal->locale('id')->translatedFormat('l, j F Y') }}</span></div>
                 <div class="r"><span>Jam</span><span>{{ $dipilih->jam_label }} WIB</span></div>
                 <div class="r"><span>Jumlah Tamu</span><span>{{ $dipilih->jumlah_tamu }}</span></div>
+                @if ($dipilih->jadwal_diganti_at)
+                    <div class="r"><span>Jadwal diganti</span><span>{{ $dipilih->jadwal_diganti_at->locale('id')->translatedFormat('j F Y, H.i') }}</span></div>
+                @endif
             </div>
 
             <p class="label">Menu ({{ $dipilih->items->sum('qty') }} porsi)</p>
             <div class="box">
                 @foreach ($dipilih->items as $item)
-                    <div class="r"><span>{{ $item->menu->nama_menu }} x{{ $item->qty }}</span><span>@rupiah($item->subtotal)</span></div>
+                    <div class="r"><span>{{ $item->nama_label }} x{{ $item->qty }}</span><span>@rupiah($item->subtotal)</span></div>
                 @endforeach
                 <div class="r total"><span>Total</span><span>@rupiah($dipilih->total_harga)</span></div>
                 <div class="r"><span>Pembayaran awal: {{ \App\Models\Booking::PEMBAYARAN[$dipilih->pembayaran] }}{{ $dipilih->pembayaran === 'dp' ? ' (minimal)' : '' }}</span><span>@rupiah($dipilih->bayar_awal)</span></div>
@@ -159,6 +162,40 @@
                     <button class="btn tan full" name="aksi" value="selesai">Tandai Selesai</button>
                 </form>
                 <p class="note" style="text-align:center">Bisa ditandai selesai setelah acara berlangsung.</p>
+            @elseif ($dipilih->status === 'dibatalkan')
+                <p class="note">Pesanan ini dibatalkan. Pembayaran yang sudah ditransfer tidak dikembalikan, sesuai Syarat &amp; Ketentuan.</p>
+            @endif
+
+            {{-- Ganti tanggal diajukan pelanggan lewat WhatsApp; admin mengubahnya di sini setelah mengecek meja --}}
+            @if (in_array($dipilih->status, \App\Models\Booking::AKTIF, true))
+                <details class="more" @if ($errors->has('tanggal') || $errors->has('jam')) open @endif>
+                    <summary>Ganti jadwal atau batalkan</summary>
+                    <form class="resched" method="POST" action="{{ route('admin.bookings.reschedule', $dipilih) }}">
+                        @csrf @method('PATCH')
+                        @if ($dipilih->jadwal_diganti_at)
+                            <p class="reason">Jadwal pesanan ini sudah pernah diganti. Syarat &amp; Ketentuan hanya mengizinkan satu kali.</p>
+                        @endif
+                        <div class="row2">
+                            <label>Tanggal baru
+                                <input class="field" type="date" name="tanggal" min="{{ today()->toDateString() }}" value="{{ old('tanggal', $dipilih->tanggal->toDateString()) }}" required>
+                            </label>
+                            <label>Jam
+                                <select class="field" name="jam" required>
+                                    @foreach (\App\Models\Booking::JAM as $jam)
+                                        <option value="{{ $jam }}" @selected(old('jam', substr($dipilih->jam, 0, 5)) === $jam)>{{ str_replace(':', '.', $jam) }} WIB</option>
+                                    @endforeach
+                                </select>
+                            </label>
+                        </div>
+                        <button class="btn ghost full">Simpan Jadwal Baru</button>
+                    </form>
+                    <form method="POST" action="{{ route('admin.bookings.update', $dipilih) }}"
+                          onsubmit="return confirm('Batalkan pesanan {{ $dipilih->kode }}? Pembayaran yang sudah masuk tidak dikembalikan.')">
+                        @csrf @method('PATCH')
+                        <button class="btn red full" name="aksi" value="batal">Batalkan Pesanan</button>
+                    </form>
+                    <p class="note">Pakai ini bila pelanggan meminta lewat WhatsApp atau telepon. Pelanggan juga bisa membatalkan sendiri dari Pesanan Saya.</p>
+                </details>
             @endif
 
             <div class="stack">

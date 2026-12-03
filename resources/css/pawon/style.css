@@ -137,6 +137,11 @@ a{color:inherit;text-underline-offset:3px}
 .btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
 .btn.wa:hover{background:var(--wa-deep);border-color:var(--wa-deep)}
 .btn.wa svg{width:20px;height:20px;fill:currentColor;flex:none}
+/* aksi berisiko (batalkan pesanan): merah, versi garis luar saat dipakai bersama .ghost */
+.btn.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn.danger:hover{background:var(--danger);filter:brightness(.92)}
+.btn.ghost.danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+.btn.ghost.danger:hover{background:var(--danger-soft);filter:none}
 .btn[disabled]{background:#cbb193;border-color:#cbb193;color:#fff;cursor:not-allowed;transform:none}
 .btn-lg{min-height:60px;padding:var(--s-4) var(--s-6);font-size:var(--t-lg)}
 
@@ -574,6 +579,7 @@ label input,label textarea,label select{margin-top:var(--s-2);font-weight:400}
 .authbox h1,.gate h1,.prof>div.card h1,#pane h2{font-size:var(--role-h2);margin-bottom:var(--s-2)}
 .authbox h1+p{color:var(--muted)}
 .authbox form{margin-top:var(--s-5)}
+.authbox .forgot{display:block;width:max-content;margin:var(--s-2) 0 0 auto;font-size:var(--role-meta);font-weight:600;color:var(--clay)}
 .authbox .btn{width:100%;margin-top:var(--s-6)}
 .alt{text-align:center;font-weight:600;margin-top:var(--s-5)}
 .alt a{color:var(--leaf)}
@@ -661,6 +667,11 @@ label input,label textarea,label select{margin-top:var(--s-2);font-weight:400}
 .qty span{min-width:2ch;text-align:center;font-weight:700}
 .qty button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--clay);background:var(--paper);color:var(--clay);font-size:var(--t-lg);line-height:1;cursor:pointer;transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
 .qty button:hover{background:var(--clay);color:#fff}
+/* menu khusus Sabtu & Minggu saat tanggal acara hari kerja: digelapkan dan tidak bisa dipilih */
+.row.off{background:var(--line);opacity:.6}
+.row.off .qty button{cursor:not-allowed;border-color:var(--muted);color:var(--muted)}
+.row.off .qty button:hover{background:var(--paper);color:var(--muted)}
+.rows-note{margin-top:var(--s-5)}
 
 .wizbar{display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);margin-top:var(--s-7)}
 #sum{color:var(--muted);font-variant-numeric:tabular-nums}
@@ -730,6 +741,8 @@ label input,label textarea,label select{margin-top:var(--s-2);font-weight:400}
 .ord .reason{background:var(--danger-soft);color:var(--danger);border-radius:var(--r-sm);padding:var(--s-2) var(--s-3);font-size:var(--t-sm)}
 .ord details summary{cursor:pointer;width:max-content}
 .ord details>div{font-size:var(--t-sm)}
+.ord-acts{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+.ord-acts .btn{flex:1 1 180px}
 .badge{flex:none;border-radius:var(--r-pill);padding:var(--s-1) var(--s-3);font-size:var(--t-xs);font-weight:700;background:var(--paper);color:var(--clay);white-space:nowrap}
 .ord .btn{justify-self:start;min-height:40px;padding:var(--s-2) var(--s-4);font-size:var(--t-sm)}
 
@@ -794,3 +807,11 @@ label input,label textarea,label select{margin-top:var(--s-2);font-weight:400}
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* pop-up notifikasi pesanan (resources/js/notif.js): kanan atas, di bawah navbar, di atas tombol chat */
+.toasts{position:fixed;top:88px;right:var(--s-4);z-index:60;display:grid;gap:var(--s-3);width:min(360px,calc(100vw - 2 * var(--s-4)))}
+.toast{display:flex;gap:var(--s-3);align-items:flex-start;background:var(--paper);color:var(--ink);border-left:4px solid var(--clay);border-radius:var(--r-md);box-shadow:var(--sh-2);padding:var(--s-4)}
+.toast>div{flex:1;min-width:0}
+.toast p{font-size:var(--role-meta);line-height:var(--lh-meta);color:var(--muted);margin-top:var(--s-1)}
+.toast a{display:inline-block;margin-top:var(--s-2);font-size:var(--role-meta);font-weight:600;color:var(--clay)}
+.toast button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:var(--t-base);line-height:1;padding:var(--s-1)}

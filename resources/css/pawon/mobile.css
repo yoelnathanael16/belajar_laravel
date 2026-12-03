@@ -140,3 +140,10 @@
   .grid{gap:var(--s-2)}
   .stats{gap:var(--s-5)}
 }
+
+/* tombol dialog (ulasan, ganti tanggal, batalkan, ubah profil): bertumpuk selebar layar di HP
+   supaya teks tombol tidak patah jadi beberapa baris; aksi utama di atas */
+@media (max-width:480px){
+  .rv-acts{flex-direction:column-reverse}
+  .rv-acts .btn{width:100%}
+}

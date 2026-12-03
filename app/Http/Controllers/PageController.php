@@ -65,7 +65,8 @@ class PageController extends Controller
                 'time' => $b->jam_label . ' WIB',
                 'items' => $b->items->map(fn ($i) => [
                     'id' => $i->menu_id,
-                    'n' => $i->menu->nama_menu,
+                    'n' => $i->nama_label,
+                    'rv' => $i->menu->nama_menu,
                     'q' => $i->qty,
                     'r' => $ulasan[$i->menu_id]->rating ?? 0,
                     'c' => $ulasan[$i->menu_id]->komentar ?? '',
@@ -78,8 +79,13 @@ class PageController extends Controller
                 'review' => $b->status === 'selesai' ? route('reviews.store', $b) : null,
                 'status' => $b->statusLabel(),
                 // Tab "Sedang diproses": belum diputuskan atau sudah diterima tapi acaranya belum lewat
-                'open' => in_array($b->status, ['menunggu', 'dikonfirmasi'], true),
+                'open' => in_array($b->status, Booking::AKTIF, true),
                 'reason' => $b->alasan_penolakan,
+                // Tombol Batalkan (langsung tercatat) dan Ganti Tanggal (diajukan ke admin lewat WhatsApp)
+                'cancel' => $b->bisaDibatalkan() ? route('bookings.cancel', $b) : null,
+                'paid' => $b->status === 'dikonfirmasi',
+                'resched' => $b->bisaGantiTanggal(),
+                'reschedDone' => $b->jadwal_diganti_at !== null,
             ]);
 
         return view('pawon.profile', ['menu' => $this->catalog->all(), 'orders' => $orders]);

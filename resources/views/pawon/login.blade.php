@@ -20,6 +20,10 @@
             <label>Kata sandi
                 <input name="password" type="password" required autocomplete="current-password">
             </label>
+            <a class="forgot" href="{{ route('password.request') }}">Lupa kata sandi?</a>
+            @if (session('status'))
+                <p class="ok" role="status">{{ session('status') }}</p>
+            @endif
             @if ($errors->any())
                 <p class="err" role="alert">{{ $errors->first() }}</p>
             @endif

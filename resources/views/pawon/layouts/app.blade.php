@@ -27,7 +27,12 @@
     </head>
     {{-- data-user dibaca Pawon.me() di app.js (kosong untuk tamu) --}}
     <body class="@yield('body_class')" data-page="@yield('page')" data-routes="{{ json_encode($pawonRoutes) }}"
-        data-user="{{ auth()->check() ? json_encode(['name' => auth()->user()->nama, 'email' => auth()->user()->email]) : '' }}">
+        data-user="{{ auth()->check() ? json_encode(['name' => auth()->user()->nama, 'email' => auth()->user()->email]) : '' }}"
+        {{-- pop-up status pesanan (resources/js/pawon/notif.js), hanya untuk akun yang sudah masuk --}}
+        @auth
+            data-notif-url="{{ route('bookings.statuses') }}" data-notif-key="{{ auth()->id() }}"
+            data-profile-url="{{ route('profile') }}" data-diubah="{{ session('diubah') }}"
+        @endauth>
         @include('pawon.partials.header')
         <main>
             @yield('content')
