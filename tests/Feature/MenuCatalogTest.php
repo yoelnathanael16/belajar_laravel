@@ -24,7 +24,7 @@ class MenuCatalogTest extends TestCase
 
         $this->seed(MenuSeeder::class);
 
-        $this->assertSame(53, Menu::count());
+        $this->assertSame(57, Menu::count());
         // Baris lama diperbarui, bukan dibuat ulang: booking_items dan ulasan tetap menunjuk menu yang sama
         $this->assertSame($idSebelum, Menu::orderBy('slug')->pluck('id', 'slug')->all());
     }

@@ -18,7 +18,7 @@ class DatabaseSeederTest extends TestCase
 
     public function test_menu_matches_menu_json(): void
     {
-        $this->assertSame(53, Menu::count());
+        $this->assertSame(57, Menu::count());
         $this->assertSame(
             ['botok-ontong', 'garang-asem', 'mujair-bumbu', 'pepes-tuna'],
             Menu::where('favorit', true)->orderBy('slug')->pluck('slug')->all(),

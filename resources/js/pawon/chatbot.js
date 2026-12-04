@@ -5,8 +5,8 @@ const isWk=()=>[0,6].includes(new Date().getDay());
 const avail=m=>!m.weekend||isWk();
 const pick=(ids,n=4)=>ids.map(P.byId).filter(m=>m&&avail(m)).slice(0,n);
 const EV={
- ulang:{t:'Ulang tahun',ids:['nasi-pecel-ayam','ayam-goreng','sate-sapi','garang-asem','kopi-susu','soda-yakult']},
- kantor:{t:'acara kantor / organisasi',ids:['lodeh-tahu','ayam-bakar','pepes-tuna','bakwan','kopi-susu','teh']},
+ ulang:{t:'Ulang tahun',ids:['nasi-pecel-ayam','ayam-goreng','sate-sapi','garang-asem','kopi-susu-jahe','soda-yakult']},
+ kantor:{t:'acara kantor / organisasi',ids:['lodeh-tahu','ayam-bakar','pepes-tuna','bakwan','kopi-susu-jahe','teh']},
  keluarga:{t:'reuni / kumpul keluarga',ids:['garang-asem','mujair-bumbu','ayam-goreng','botok-ontong','wedang-jahe','teh-lemon-sereh']}};
 function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
 function findItems(t){const w=t.split(' ');return P.menu.map(m=>{const n=norm(m.name);let s=0;if(t.includes(n))s=10+n.length;else{n.split(' ').forEach(x=>{if(x.length>2&&w.some(y=>y.length>2&&(y===x||(x.length>3&&lev(x,y)<=1))))s+=x.length})}return[m,s]}).filter(x=>x[1]>=4).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}

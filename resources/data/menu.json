@@ -51,6 +51,17 @@
             "tags": "ikan seafood gurih"
         },
         {
+            "id": "pepes-tahu",
+            "name": "Pepes Tahu",
+            "desc": "Tahu berbumbu pedas dikukus dalam daun pisang",
+            "price": 10000,
+            "unit": "bungkus",
+            "cat": "Menu Utama",
+            "img": "pepes-tahu.jpg",
+            "cold": 0,
+            "tags": "vegetarian pedas"
+        },
+        {
             "id": "garang-asem",
             "name": "Garang Asem",
             "desc": "Ayam kuah santan yang asam, segar, dan sedikit pedas",
@@ -115,6 +126,17 @@
             "img": "telur-krispi.jpg",
             "cold": 0,
             "tags": "telur renyah"
+        },
+        {
+            "id": "bihun-goreng",
+            "name": "Bihun Goreng",
+            "desc": "Bihun goreng gurih dengan potongan sayur",
+            "price": 12000,
+            "unit": "porsi",
+            "cat": "Menu Utama",
+            "img": "bihun-goreng.jpg",
+            "cold": 0,
+            "tags": "gurih"
         },
         {
             "id": "nasi-pecel",
@@ -291,6 +313,17 @@
             "img": "bakwan.jpg",
             "cold": 0,
             "tags": "vegetarian gorengan"
+        },
+        {
+            "id": "sambal-terasi",
+            "name": "Sambal Terasi",
+            "desc": "Sambal terasi ulek untuk porsi tambahan",
+            "price": 5000,
+            "unit": "porsi",
+            "cat": "Menu 12k|Sambal",
+            "img": "sambal-terasi.jpg",
+            "cold": 0,
+            "tags": "pedas"
         },
         {
             "id": "nugget",
@@ -482,7 +515,7 @@
         {
             "id": "kopi-susu-jahe",
             "name": "Kopi Susu Jahe",
-            "desc": "Kopi susu dengan jahe geprek yang hangat",
+            "desc": "Kopi susu kental manis dengan jahe geprek",
             "price": 17000,
             "unit": "gelas",
             "cat": "Menu Khas Pawon",
@@ -535,6 +568,17 @@
             "tags": "kopi segar minuman dingin"
         },
         {
+            "id": "es-milo",
+            "name": "Es Milo",
+            "desc": "Cokelat Milo dingin yang manis dan segar",
+            "price": 12000,
+            "unit": "gelas",
+            "cat": "Menu Seger-seger",
+            "img": "es-milo.jpg",
+            "cold": 0,
+            "tags": "segar minuman dingin anak"
+        },
+        {
             "id": "teh",
             "name": "Teh",
             "desc": "Teh tubruk, panas atau dingin",
@@ -557,15 +601,15 @@
             "tags": "kopi minuman"
         },
         {
-            "id": "kopi-susu",
-            "name": "Kopi Susu",
-            "desc": "Kopi susu kental manis, panas atau dingin",
-            "price": 15000,
+            "id": "kopi-jahe",
+            "name": "Kopi Jahe",
+            "desc": "Kopi hitam saring dengan jahe geprek",
+            "price": 13000,
             "unit": "gelas",
             "cat": "Menu Ombe'an",
-            "img": "kopi-susu.jpg",
-            "cold": 16000,
-            "tags": "kopi minuman"
+            "img": "kopi-jahe.jpg",
+            "cold": 0,
+            "tags": "kopi minuman hangat"
         },
         {
             "id": "jeruk",
