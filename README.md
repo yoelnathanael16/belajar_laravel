@@ -4,6 +4,8 @@ Website untuk **Pawon Ratu Roso**, rumah makan masakan Jawa rumahan dengan taman
 
 Dibuat dengan Laravel 13, Blade, dan Vite.
 
+> Belum pernah ngoding? Baca [PANDUAN-INSTALL.md](PANDUAN-INSTALL.md): panduan install dari nol dan cara pakai setiap fitur, dengan bahasa sehari-hari.
+
 ## Fitur
 
 **Untuk pelanggan**
