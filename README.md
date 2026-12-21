@@ -1,58 +1,154 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Pawon Ratu Roso
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website untuk **Pawon Ratu Roso**, rumah makan masakan Jawa rumahan dengan taman yang lapang. Lewat website ini calon pelanggan bisa melihat menu dan fasilitas, lalu memesan tempat dan menu untuk acara rombongan (35 tamu atau lebih). Admin restoran mengelola pesanan dan menu dari panel admin.
 
-## About Laravel
+Dibuat dengan Laravel 13, Blade, dan Vite.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Untuk pelanggan**
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Beranda, Tentang Kami (fasilitas dan ulasan pelanggan), katalog menu, kontak, serta Syarat & Ketentuan.
+- Daftar, masuk, keluar, lupa kata sandi, dan ubah profil (nama, email, nomor WhatsApp).
+- Booking acara dalam 5 langkah: jenis acara, jumlah tamu, tanggal dan jam, menu, lalu konfirmasi dan kirim ke WhatsApp admin.
+  - Minuman yang punya harga dingin bisa dipesan panas dan dingin, masing-masing dengan harganya sendiri.
+  - Menu khusus akhir pekan tidak bisa dipilih untuk booking di hari kerja.
+  - Pembayaran awal: DP minimal Rp200.000 atau langsung lunas.
+- Halaman Profil berisi daftar pesanan dan statusnya: Menunggu konfirmasi, Diterima, Ditolak, Selesai, atau Dibatalkan.
+- Membatalkan pesanan, atau meminta jadwal baru lewat WhatsApp (sekali, paling lambat H-3).
+- Memberi ulasan (bintang dan komentar) untuk menu dari acara yang sudah selesai.
+- Pop-up pemberitahuan saat status pesanan berubah.
 
-## Learning Laravel
+**Untuk admin** (`/admin`)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Dashboard ringkasan pesanan.
+- Terima, tolak (dengan alasan), tandai selesai, batalkan, atau catat jadwal baru sebuah pesanan.
+- Tambah menu, ubah harga, ketersediaan, foto, deskripsi, bahan, dan label Best Seller.
+- Pop-up pemberitahuan untuk booking baru dan pembatalan.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Kebutuhan
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- PHP 8.3 atau lebih baru, dengan Composer
+- Ekstensi PHP `pdo_mysql` (atau `pdo_sqlite`), `gd`, dan `exif`
+- Node.js 20.19+ atau 22.12+, dengan npm
+- MySQL, atau SQLite jika tidak ingin memasang MySQL
 
-## Agentic Development
+## Instalasi
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+1. Clone repository ini, lalu masuk ke foldernya:
+
+   ```bash
+   git clone https://github.com/yoelnathanael16/belajar_laravel.git
+   cd belajar_laravel
+   ```
+
+2. Salin berkas konfigurasi:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Di Windows (Command Prompt), pakai `copy .env.example .env`.
+
+3. Siapkan database. Pilih salah satu:
+
+   - **MySQL** (bawaan `.env.example`): buat database kosong bernama `pawon_ratu_roso_db`, lalu sesuaikan `DB_USERNAME` dan `DB_PASSWORD` di `.env`.
+   - **SQLite**: ubah `DB_CONNECTION=sqlite` di `.env`, hapus baris `DB_HOST` sampai `DB_PASSWORD`, lalu buat berkas kosong `database/database.sqlite`.
+
+4. Pasang dependensi, buat kunci aplikasi, jalankan migration, dan build aset sekaligus:
+
+   ```bash
+   composer setup
+   ```
+
+5. Isi data awal (akun contoh, menu, contoh pesanan, dan ulasan):
+
+   ```bash
+   php artisan db:seed
+   ```
+
+6. Buat tautan storage supaya foto menu yang diunggah admin bisa tampil:
+
+   ```bash
+   php artisan storage:link
+   ```
+
+## Menjalankan
+
+Jalankan server Laravel dan Vite di dua terminal terpisah:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+```bash
+npm run dev
+```
 
-## Contributing
+Lalu buka http://127.0.0.1:8000.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Sebagai gantinya, `composer dev` menjalankan keduanya sekaligus dalam satu terminal. Perintah ini juga memakai `php artisan pail`, yang butuh ekstensi `pcntl` dan tidak tersedia di Windows.
 
-## Code of Conduct
+## Akun contoh
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Dibuat oleh seeder, hanya untuk pengembangan lokal.
 
-## Security Vulnerabilities
+| Peran | Email | Kata sandi |
+| --- | --- | --- |
+| Admin | `admin@example.com` | `password` |
+| Pelanggan | `customer@example.com` | `password` |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Email belum dikirim sungguhan (`MAIL_MAILER=log`), jadi tautan lupa kata sandi langsung ditampilkan di layar dan dicatat di `storage/logs/laravel.log`.
 
-## License
+## Halaman
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| URL | Isi | Akses |
+| --- | --- | --- |
+| `/` | Beranda | Umum |
+| `/tentang-kami` | Tentang kami, fasilitas, ulasan | Umum |
+| `/menu` | Katalog menu | Umum |
+| `/booking` | Form booking (tamu diminta masuk atau daftar sebelum mengirim) | Umum |
+| `/hubungi-kami` | Kontak | Umum |
+| `/syarat-ketentuan` | Syarat & Ketentuan | Umum |
+| `/masuk`, `/daftar`, `/lupa-kata-sandi` | Akun | Tamu |
+| `/profil` | Profil, pesanan, ulasan | Pelanggan yang sudah masuk |
+| `/admin`, `/admin/pesanan`, `/admin/menu` | Panel admin | Admin |
+
+## Perintah lain
+
+Menjalankan tes (memakai SQLite di memori, jadi database Anda tidak tersentuh):
+
+```bash
+composer test
+```
+
+Mengimpor banyak foto menu sekaligus dari sebuah folder berisi berkas `.jpg`. Foto diperkecil dan disimpan sama seperti upload dari panel admin:
+
+```bash
+php artisan menu:import-foto path/ke/folder
+```
+
+Membangun ulang database dari awal. **Semua data akan terhapus.**
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+## Struktur folder
+
+| Lokasi | Isi |
+| --- | --- |
+| `routes/web.php` | Semua rute |
+| `app/Http/Controllers/` | Halaman, akun, booking, ulasan |
+| `app/Http/Controllers/Admin/` | Dashboard, pesanan, dan menu admin |
+| `app/Models/` | `User`, `Menu`, `Booking`, `BookingItem`, `Review` |
+| `app/Support/` | `MenuCatalog` (menu untuk halaman pelanggan) dan `AboutStats` (angka dan ulasan pilihan) |
+| `app/Console/Commands/` | Perintah `menu:import-foto` |
+| `database/seeders/` | Akun, menu, contoh pesanan, dan ulasan |
+| `resources/data/` | `menu.json` dan `menu-detail.json`, sumber data awal menu |
+| `resources/views/pawon/` | Tampilan halaman pelanggan |
+| `resources/views/admin/` | Tampilan panel admin |
+| `resources/css/` | `pawon.css` (pelanggan), `admin.css`, dan token desain di `pawon/tokens.css` |
+| `resources/js/pawon/` | JavaScript halaman pelanggan, satu entry per halaman di `pages/` |
+| `resources/images/pawon/` | Foto dan logo |
+| `tests/Feature/` | Tes fitur |
